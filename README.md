@@ -25,6 +25,7 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Bobot tuntas**: untung = 10% x nilai bobot tuntas (hanya produk utama, bukan 10% x berat bersih). Kelebihan cairan pengisi dihargai Rp 20 per gram dan mengurangi untung. Kelebihan produk utama (jamur, buah, sarden) tetap mengurangi untung sesuai harga produknya, dan bila lebih dari bobot tuntas +10% untung habis dan kas berkurang. Sebelum level 66 belum ada aturan tumpah, jadi kelebihan bisa sangat banyak sampai merugikan kas.
 - **Mode Latihan**: tidak ada produk tumpah, hanya informasi bahwa menimbang berlebih mengurangi untung di permainan utama.
 - **Satuan**: berat bersih dan bobot tuntas memakai g (gram), isi bersih memakai mL, dan massa jenis cairan memakai g/mL. Mode jumlah isi (permen, wafer, coklat) hanya menampilkan angka tanpa satuan di belakangnya. Butiran permen pada mode jumlah dibuat kecil (setara ukuran butiran produk lain) dan kemasannya menyesuaikan jumlah butir.
+- **Harga bantuan** (memotong kas): Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000.
 - **Kuis pelabelan**: waktu menjawab 6 sampai 12 detik, menyesuaikan panjang soal dan pilihan jawaban.
 - **Tinggi isi sebanding berat**: kemasan penuh berarti isi mencapai ujung atas bagian bening (tepi jendela, bibir kaleng, atau leher botol), yaitu berat label +10% (minimal +1 g). Mulai level 66, isi sampai titik itu tumpah.
 - Mulai level 61 kemasan bisa bocor (baru ketahuan setelah diisi), mulai level 66 isi berlebih bisa tumpah, dan mulai level 76 cairan tertentu merusak timbangan.
@@ -32,9 +33,9 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 
 | Cairan | Bocor | Tumpah |
 |---|---|---|
-| Kecap (Lv 76) | Rusak ringan, Rp 1.500 | Rusak ringan, Rp 3.000 |
-| Minyak (Lv 86) | Rusak ringan, Rp 2.500 | Rusak berat, Rp 5.000 |
-| Air mineral (Lv 96) | Rusak berat, Rp 5.000 | Rusak fatal, Rp 10.000 |
+| Kecap (Lv 76) | Rusak ringan, Rp 1.000 | Rusak ringan, Rp 2.000 |
+| Minyak (Lv 86) | Rusak ringan, Rp 2.000 | Rusak berat, Rp 4.000 |
+| Air mineral (Lv 96) | Rusak berat, Rp 3.000 | Rusak fatal, Rp 6.000 |
 
   Bocor atau tumpah produk padat Rp 500 dan cairan lain Rp 1.000. Saat kejadian muncul kartu keterangan beserta ikon kerusakan, dan seluruh kotak area permainan berkedip transparan sebagai peringatan (ikut pengaturan Efek, tombol `P`).
 - **Kalah** jika kepercayaan 0%, kas negatif 5 level berturut-turut, atau level 100 selesai dengan kas negatif.
@@ -74,7 +75,7 @@ Bobot tiap butir diundi acak dalam rentang berikut (dan massa jenis cairan diund
 | Keripik ubi | 1,55 – 2,45 g | bilangan bulat |
 | Kacang oven | 0,55 – 1,05 g | bilangan bulat |
 | Jamur kancing | 1,65 – 2,35 g | bobot tuntas = 2X - 0,7 g |
-| Potongan buah | 4,35 – 5,65 g | bobot tuntas = 4X - 1,4 g |
+| Potongan buah | 3,35 – 4,65 g | bobot tuntas = 4X - 1,4 g |
 | Ikan sarden | 5,05 – 6,95 g | bobot tuntas = 6X - 1,9 g |
 | Kecap manis | 1,1 – 1,3 g/mL | isi bersih 20 - 100 mL |
 | Minyak sawit | 0,75 – 0,95 g/mL | isi bersih 20 - 100 mL |
@@ -91,7 +92,7 @@ Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih 
 | `Space` | Tuang Produk (tahan) |
 | `Shift` | Tuang Cairan (mulai level 46) |
 | `Enter` | Kemas, lanjut, atau mulai |
-| `Backspace` | Kurangi |
+| `Backspace` | Kurangi (tahan untuk terus mengurangi, makin lama makin cepat) |
 | `Y` | Ganti kemasan (1x per level, kecuali kemasan bocor) |
 | `T` | Tare |
 | `1` `2` `3` | Pakai bantuan: Target Menimbang, Tambahan Waktu 2x, Perisai Pengaman |
@@ -106,7 +107,7 @@ Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih 
 
 Tampilan menyesuaikan perangkat. Di browser HP (layar sentuh, posisi potret) area permainan dibuat lebih tinggi (sekitar 1,2:1) sehingga timbangan, corong produk dan cairan pengisi, serta kemasan tampil lebih besar. Tombol bantuan di kanan dan tombol bulat Suara, Getar, Efek di kiri diperbesar 150% dan disusun vertikal rapi, semua tombol di bawah kotak permainan dibuat 140% lebih tinggi, dan kemasan sedikit lebih besar. Tampilan browser desktop tidak berubah.
 
-Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk ganti produk atau cairan, geser atas untuk Tare, kiri untuk Kurangi, bawah untuk Ganti, dan kanan untuk Kemas.
+Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk ganti produk atau cairan, geser atas untuk Tare, kiri untuk Kurangi, bawah untuk Ganti, dan kanan untuk Kemas. Tombol Kurangi di layar juga bisa ditekan lama: pengurangan terus berjalan dan makin lama makin cepat.
 
 ## Memasang di GitHub Pages
 
