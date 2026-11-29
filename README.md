@@ -26,6 +26,7 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Mode Latihan**: tidak ada produk tumpah, hanya informasi bahwa menimbang berlebih mengurangi untung di permainan utama.
 - **Satuan**: berat bersih dan bobot tuntas memakai g (gram), isi bersih memakai mL, dan massa jenis cairan memakai g/mL. Mode jumlah isi (permen, wafer, coklat) hanya menampilkan angka tanpa satuan di belakangnya. Butiran permen pada mode jumlah dibuat kecil (setara ukuran butiran produk lain) dan kemasannya menyesuaikan jumlah butir.
 - **Harga bantuan** (memotong kas): Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000.
+- **Kurangi**: bekerja seperti tombol tuang tetapi sebagai pengurang (laju dan langkah sama: satu butir untuk produk padat, satu tetes untuk cairan; tahan = makin cepat). Pada bobot tuntas yang dikurangi mengikuti tombol tuang yang terakhir ditekan: Tuang Produk = produk, Tuang Cairan = cairan pengisi.
 - **Kuis pelabelan**: waktu menjawab 6 sampai 12 detik, menyesuaikan panjang soal dan pilihan jawaban.
 - **Tinggi isi sebanding berat**: kemasan penuh berarti isi mencapai ujung atas bagian bening (tepi jendela, bibir kaleng, atau leher botol), yaitu berat label +10% (minimal +1 g). Mulai level 66, isi sampai titik itu tumpah.
 - Mulai level 61 kemasan bisa bocor (baru ketahuan setelah diisi), mulai level 66 isi berlebih bisa tumpah, dan mulai level 76 cairan tertentu merusak timbangan.
@@ -68,20 +69,33 @@ Bobot tiap butir diundi acak dalam rentang berikut (dan massa jenis cairan diund
 
 | Produk | Bobot butir / massa jenis | Label (di luar mode jumlah) |
 |---|---|---|
-| Permen buah | 0,95 – 1,05 g | berat bersih = 1X - 0,1 g |
-| Wafer vanila | 2,90 – 3,10 g | berat bersih = 3X - 0,2 g |
-| Coklat bar | 4,85 – 5,15 g | berat bersih = 5X - 0,3 g |
+| Permen buah | 0,95 – 1,05 g | berat bersih = 1X g |
+| Wafer vanila | 2,90 – 3,10 g | berat bersih = 3X - 1 g |
+| Coklat bar | 4,85 – 5,15 g | berat bersih = 5X - 1 g |
 | Tepung terigu | 0,15 – 0,35 g | bilangan bulat |
 | Keripik ubi | 1,55 – 2,45 g | bilangan bulat |
 | Kacang oven | 0,55 – 1,05 g | bilangan bulat |
-| Jamur kancing | 1,65 – 2,35 g | bobot tuntas = 2X - 0,7 g |
-| Potongan buah | 3,35 – 4,65 g | bobot tuntas = 4X - 1,4 g |
-| Ikan sarden | 5,05 – 6,95 g | bobot tuntas = 6X - 1,9 g |
-| Kecap manis | 1,1 – 1,3 g/mL | isi bersih 20 - 100 mL |
-| Minyak sawit | 0,75 – 0,95 g/mL | isi bersih 20 - 100 mL |
-| Air mineral | 0,875 – 1,125 g/mL | isi bersih 20 - 100 mL |
+| Jamur kancing | 1,65 – 2,35 g | bobot tuntas = 2X - 2 g |
+| Potongan buah | 3,35 – 4,65 g | bobot tuntas = 4X - 2 g |
+| Ikan sarden | 5,05 – 6,95 g | bobot tuntas = 6X - 3 g |
+| Kecap manis | 1,1 – 1,3 g/mL | isi bersih 50 - 100 mL |
+| Minyak sawit | 0,75 – 0,95 g/mL | isi bersih 50 - 100 mL |
+| Air mineral | 0,875 – 1,125 g/mL | isi bersih 50 - 100 mL |
 
-X adalah bilangan bulat yang membuat label tetap berada di rentang permainan (berat bersih dan bobot tuntas 20 sampai 100 g; berat bersih tuntas sampai sekitar 120 g). Label desimal ditulis dengan koma, misalnya 19,9 g. Pada mode jumlah isi, penilaian berdasarkan hitungan butir, bukan berat.
+X adalah bilangan bulat yang membuat label tetap berada di rentang level (tabel di bawah). Semua label berat bersih, bobot tuntas, dan isi bersih bulat 1 g atau 1 mL, tanpa koma. Pada mode jumlah isi, penilaian berdasarkan hitungan butir, bukan berat.
+
+Rentang label per level:
+
+| Jenis label | Sebelum Lv 31 | Lv 31 - 45 | Lv 46 - 70 | Lv 71 ke atas |
+|---|---|---|---|---|
+| Jumlah isi | 2 - 10 | 5 - 20 | 10 - 25 | 10 - 25 |
+| Berat bersih | 10 - 50 g | 10 - 50 g | 25 - 75 g | 50 - 100 g |
+| Bobot tuntas | - | - | 25 - 75 g | 50 - 100 g |
+| Isi bersih (cairan) | - | - | - | 50 - 100 mL |
+
+Berat bersih pada bobot tuntas = bobot tuntas + cairan pengisi (5 - 20% dari bobot tuntas), dibulatkan 1 g. Mode latihan memakai rentang sendiri (jumlah 2 - 8, berat 10 - 40 g, bobot tuntas 10 - 32 g, isi bersih 10 - 40 mL).
+
+Ukuran kemasan mengikuti label: label kecil = kemasan kecil, label besar = kemasan besar (cairan mengikuti label mL), dengan ukuran butiran tetap tiap produk.
 
 Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih sulit) pada level 26.
 
@@ -92,7 +106,7 @@ Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih 
 | `Space` | Tuang Produk (tahan) |
 | `Shift` | Tuang Cairan (mulai level 46) |
 | `Enter` | Kemas, lanjut, atau mulai |
-| `Backspace` | Kurangi (tahan untuk terus mengurangi, makin lama makin cepat) |
+| `Backspace` | Kurangi (kebalikan tombol tuang, tahan = makin cepat) |
 | `Y` | Ganti kemasan (1x per level, kecuali kemasan bocor) |
 | `T` | Tare |
 | `1` `2` `3` | Pakai bantuan: Target Menimbang, Tambahan Waktu 2x, Perisai Pengaman |
@@ -107,7 +121,7 @@ Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih 
 
 Tampilan menyesuaikan perangkat. Di browser HP (layar sentuh, posisi potret) area permainan dibuat lebih tinggi (sekitar 1,2:1) sehingga timbangan, corong produk dan cairan pengisi, serta kemasan tampil lebih besar. Tombol bantuan di kanan dan tombol bulat Suara, Getar, Efek di kiri diperbesar 150% dan disusun vertikal rapi, semua tombol di bawah kotak permainan dibuat 140% lebih tinggi, dan kemasan sedikit lebih besar. Tampilan browser desktop tidak berubah.
 
-Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk ganti produk atau cairan, geser atas untuk Tare, kiri untuk Kurangi, bawah untuk Ganti, dan kanan untuk Kemas. Tombol Kurangi di layar juga bisa ditekan lama: pengurangan terus berjalan dan makin lama makin cepat.
+Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk ganti produk atau cairan, geser atas untuk Tare, kiri untuk Kurangi, bawah untuk Ganti, dan kanan untuk Kemas. Tombol Kurangi di layar juga bisa ditahan.
 
 ## Memasang di GitHub Pages
 
