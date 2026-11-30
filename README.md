@@ -10,10 +10,10 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 
 - **Mulai Main**: permainan penuh 100 level dengan pangkat dari Karyawan Magang sampai CEO.
 - **Latihan Dahulu**: empat latihan tanpa skor, kas, dan kepercayaan, boleh diulang sebanyak mungkin, dengan waktu 150% dari waktu normal dan penjelasan cara bermain sebelum mulai. Pilih dengan tombol angka:
-  1. Menakar Jumlah Isi: permen buah, 2 sampai 8 butir.
+  1. Menakar Jumlah Isi: permen buah, label 5 sampai 10.
   2. Menimbang Berat Bersih: tepung terigu, 10 sampai 40 g.
-  3. Menimbang Bobot Tuntas: jamur kancing, berat bersih 10 sampai 40 g.
-  4. Menimbang Isi Bersih: air mineral (massa jenis 1,1 g/mL), 10 sampai 40 mL.
+  3. Menimbang Bobot Tuntas: jamur kancing, bobot tuntas 10 sampai 40 g (berat bersih = bobot tuntas + cairan pengisi 5 sampai 20%, dibulatkan 1 g).
+  4. Menimbang Isi Bersih: air mineral (massa jenis 1,111 g/mL), 20 sampai 60 mL.
 
 ### Aturan singkat
 
@@ -27,6 +27,7 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Satuan**: berat bersih dan bobot tuntas memakai g (gram), isi bersih memakai mL, dan massa jenis cairan memakai g/mL. Mode jumlah isi (permen, wafer, coklat) hanya menampilkan angka tanpa satuan di belakangnya. Butiran permen pada mode jumlah dibuat kecil (setara ukuran butiran produk lain) dan kemasannya menyesuaikan jumlah butir.
 - **Harga bantuan** (memotong kas): Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000.
 - **Kurangi**: bekerja seperti tombol tuang tetapi sebagai pengurang (laju dan langkah sama: satu butir untuk produk padat, satu tetes untuk cairan; tahan = makin cepat). Pada bobot tuntas yang dikurangi mengikuti tombol tuang yang terakhir ditekan: Tuang Produk = produk, Tuang Cairan = cairan pengisi.
+- **Kas awal** permainan utama Rp 2.000 (mode latihan tanpa kas).
 - **Kuis pelabelan**: waktu menjawab 6 sampai 12 detik, menyesuaikan panjang soal dan pilihan jawaban.
 - **Tinggi isi sebanding berat**: kemasan penuh berarti isi mencapai ujung atas bagian bening (tepi jendela, bibir kaleng, atau leher botol), yaitu berat label +10% (minimal +1 g). Mulai level 66, isi sampai titik itu tumpah.
 - Mulai level 61 kemasan bisa bocor (baru ketahuan setelah diisi), mulai level 66 isi berlebih bisa tumpah, dan mulai level 76 cairan tertentu merusak timbangan.
@@ -93,11 +94,20 @@ Rentang label per level:
 | Bobot tuntas | - | - | 25 - 75 g | 50 - 100 g |
 | Isi bersih (cairan) | - | - | - | 50 - 100 mL |
 
-Berat bersih pada bobot tuntas = bobot tuntas + cairan pengisi (5 - 20% dari bobot tuntas), dibulatkan 1 g. Mode latihan memakai rentang sendiri (jumlah 2 - 8, berat 10 - 40 g, bobot tuntas 10 - 32 g, isi bersih 10 - 40 mL).
+Berat bersih pada bobot tuntas = bobot tuntas + cairan pengisi (5 - 20% dari bobot tuntas), dibulatkan 1 g. Mode latihan memakai rentang sendiri (jumlah 5 - 10, berat 10 - 40 g, bobot tuntas 10 - 40 g, isi bersih 20 - 60 mL dengan massa jenis 1,111 g/mL).
 
 Ukuran kemasan mengikuti label: label kecil = kemasan kecil, label besar = kemasan besar (cairan mengikuti label mL), dengan ukuran butiran tetap tiap produk.
 
 Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih sulit) pada level 26.
+
+## Bagikan skor
+
+Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gambar kartu skor (judul game, avatar dan pangkat, skor, jumlah level selesai, kas, kemasan produk yang sudah dibuka):
+
+> Game Pengemasan BDKT: skor ..., pangkat ..., ... level pengemasan, penakaran dan penimbangan BDKT berhasil. Bisa kalahkan saya? https://lufiaysidalim.github.io/timbang-bdkt/
+
+- HP (Android, iPhone): gambar dan teks dikirim lewat lembar bagikan bawaan (WhatsApp, Telegram, dan lain-lain). Beberapa aplikasi hanya menampilkan gambar atau teksnya saja.
+- Browser desktop tanpa fitur bagikan berkas: gambar disalin ke papan klip (atau diunduh sebagai `skor-bdkt.png`) lalu WhatsApp Web dibuka berisi teksnya. Gambar tinggal ditempel (Ctrl+V) di chat.
 
 ## Pintasan keyboard
 
