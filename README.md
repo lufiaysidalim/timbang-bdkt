@@ -44,7 +44,42 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Kalah** jika kepercayaan 0%, kas negatif 5 level berturut-turut, atau level 100 selesai dengan kas negatif.
 - **Menang** jika level 100 selesai dengan kas positif.
 
-Penjelasan lengkap dengan gambar ada di menu **Informasi** di dalam game (tombol `K`).
+Penjelasan lengkap dengan gambar ada di menu **Info** di dalam game (tombol `K`).
+
+## Menu, simpan, dan rekor
+
+Di bawah judul ada tiga tombol menu: **Utama** (`M`), **Info** (`K`), dan **Credit** (`N`). Menu terbuka sebagai daftar turun tepat di bawah tombolnya. Membuka menu saat bermain otomatis menjeda permainan, dan `Esc` menutupnya (permainan lanjut lagi). Menu tidak bisa dibuka saat kuis pelabelan, animasi naik pangkat, atau dialog konfirmasi.
+
+### Utama
+
+| Menu | Tombol | Fungsi |
+|---|---|---|
+| Permainan Baru | `A` | Mulai dari level 1. Minta konfirmasi bila ada permainan berjalan. |
+| Lanjutkan Permainan | `D` | Memuat simpanan otomatis terakhir. Muncul hanya bila ada simpanan. |
+| Simpan Permainan | `S` | Pilih slot manual 1 sampai 3 (tombol `1` `2` `3`). |
+| Muat Penyimpanan | `F` | Daftar slot (level, pangkat, skor, kas, tanggal). Tombol ✕ menghapus slot. |
+| Latihan | `G` | Menuju empat latihan. |
+| Level | `L` | Pindah level (perlu password). |
+| Restart | `J` | Mengulang level yang sedang dimainkan. |
+| Rekor | `H` | Skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA. |
+
+Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak.
+
+### Info
+
+Langsung membuka slide yang dipilih. Pintasan saat daftar tampil: `1` Tampilan Permainan, `2` Tombol Permainan (kontrol, bantuan, dan pintasan digabung), `3` Cara Bermain, `4` Kepercayaan dan Untung, `5` Skor dan Bonus, `6` Mode Latihan, `7` Produk, `8` Pangkat, `9` Aturan Khusus, `0` Menang dan Kalah. Urutan slide sama dengan urutan daftar ini. Di dalam slide: panah kiri dan kanan untuk pindah, `Esc` untuk keluar.
+
+### Credit
+
+Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pencipta, Hak Cipta, Donasi (kode QR dan tautan Saweria), Terima Kasih, Kontak. Di dalam salah satu isi, `Esc` kembali ke daftar Credit (di layar sentuh: ketuk lagi tombol Credit).
+
+### Cara kerja simpan
+
+- Disimpan di peramban (`localStorage`), jadi per perangkat dan per peramban. Data hilang bila data situs dihapus atau memakai mode privat.
+- Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, dan kombo.
+- Simpanan otomatis dibuat setiap awal level baru. Simpan manual menyalin simpanan otomatis terakhir ke slot yang dipilih, jadi tidak pernah menyimpan di tengah penuangan (mencegah celah "simpan, tuang berisiko, muat ulang"). Simpan manual baru bisa dipakai setelah satu level selesai.
+- Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
+- Rekor skor hanya dihitung dari permainan tanpa Muat. Level tertinggi, pangkat tertinggi, dan jumlah SEMPURNA dihitung dari permainan utama (bukan Latihan atau tantangan harian).
 
 ## Bentuk kemasan
 
@@ -122,13 +157,17 @@ Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gamba
 | `T` | Tare |
 | `1` `2` `3` | Pakai bantuan: Target Menimbang, Tambahan Waktu 2x, Perisai Pengaman |
 | `Q` `W` `E` | Beli bantuan |
-| `Esc` | Jeda, atau batal di dialog |
+| `Esc` | Jeda, menutup menu, atau batal di dialog |
 | `J` | Restart level |
-| `Del` | Reset dari awal |
+| `Del` | Reset dari awal (tanpa konfirmasi) |
 | `L` | Pilih level (perlu password) |
-| `K` | Informasi (slide: panah kiri dan kanan, `Esc` keluar) |
+| `M` `K` `N` | Menu Utama, Info, Credit |
+| `A` `D` `S` `F` `G` `H` | Menu Utama: Permainan Baru, Lanjutkan, Simpan, Muat, Latihan, Rekor |
+| `1`-`9`, `0` | Di menu Info: lompat ke slide. Di menu Credit: `1`-`7`. |
 | `Home` | Kembali ke menu awal (konfirmasi: `Enter` = Ya, `Space` = Tidak) |
 | `I` `O` `P` | Suara, Getar, Efek |
+
+Tata letak dari atas: ikon Home dan judul, baris menu (Utama, Info, Credit), bar kepercayaan, area permainan, lalu bar waktu dengan tombol **Jeda** di kanannya. Tombol Level, Reset, dan Restart tidak lagi ada di bawah area permainan (Level dan Restart ada di menu Utama, Reset diganti Permainan Baru atau tombol `Del`).
 
 Tampilan menyesuaikan perangkat. Di browser HP (layar sentuh, posisi potret) area permainan dibuat lebih tinggi (sekitar 1,2:1) sehingga timbangan, corong produk dan cairan pengisi, serta kemasan tampil lebih besar. Tombol bantuan di kanan dan tombol bulat Suara, Getar, Efek di kiri diperbesar 150% dan disusun vertikal rapi, semua tombol di bawah kotak permainan dibuat 140% lebih tinggi, dan kemasan sedikit lebih besar. Tampilan browser desktop tidak berubah.
 
@@ -141,10 +180,10 @@ Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk gan
 3. Pada **Build and deployment**, pilih **Deploy from a branch**, lalu branch `main` dan folder `/ (root)`.
 4. Tunggu beberapa menit. Game bisa dimainkan di `https://NAMAAKUN.github.io/NAMAREPO/`.
 
-Semua gambar sudah tertanam di dalam `index.html`, jadi tidak ada berkas lain yang perlu diunggah. Skor terbaik tiap pemain disimpan di peramban masing-masing (`localStorage`).
+Semua gambar permainan sudah tertanam di dalam `index.html`, jadi tidak ada berkas lain yang perlu diunggah. Satu-satunya gambar dari luar adalah kode QR donasi di menu Credit, yang dimuat dari Saweria dan hanya tampil saat perangkat online. Skor terbaik, rekor, dan simpanan tiap pemain disimpan di peramban masing-masing (`localStorage`).
 
 ## Catatan
 
-- Versi: beta-mild 231126.
+- Versi: mild-01012027 (rilis 1 Januari 2027). Nomor versi kini ada di menu Credit.
 - Seluruh grafik dibuat sebagai SVG, sehingga tajam di semua ukuran layar.
 - Game ini untuk pembelajaran dan hiburan. Angka harga dan biaya di dalam game hanya contoh dan bukan acuan resmi.
