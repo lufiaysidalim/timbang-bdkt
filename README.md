@@ -29,7 +29,9 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Kurangi**: bekerja seperti tombol tuang tetapi sebagai pengurang (laju dan langkah sama: satu butir untuk produk padat, satu tetes untuk cairan; tahan = makin cepat). Pada bobot tuntas yang dikurangi mengikuti tombol tuang yang terakhir ditekan: Tuang Produk = produk, Tuang Cairan = cairan pengisi.
 - **Poin dan bintang**: poin = 100 dikurangi 10 x persen kelebihan. Bintang: 1 bila ada poin, 2 bila poin 50 atau lebih, 3 bila poin 80 atau lebih. SEMPURNA bila menakar atau menimbang tepat sesuai label; kelebihan sampai 2% dari label masih dianggap SEMPURNA.
 - **Kas awal** permainan utama Rp 2.000 (mode latihan tanpa kas).
-- **Kuis pelabelan**: waktu menjawab 6 sampai 12 detik, menyesuaikan panjang soal dan pilihan jawaban.
+- **Kuis pelabelan**: waktu menjawab 9 sampai 18 detik, menyesuaikan panjang soal dan pilihan jawaban (makin panjang makin lama).
+- **Batas waktu pengemasan**: 150% dari waktu rumus sebelumnya. Mode Latihan tetap 150% dari waktu normal baru ini (jadi 225% dari rumus sebelumnya).
+- **Waktu mengikuti label**: pada produk, level, dan mode yang sama, makin besar jumlah isi, berat bersih, bobot tuntas, atau isi bersih (mL) pada label, makin lama waktunya (label yang sama selalu mendapat waktu yang sama). Untuk bobot tuntas, waktu dihitung dari label bobot tuntas ditambah cairan pengisi 20% (batas atas). Untuk cairan, dihitung dari isi bersih (mL) dengan massa jenis tertinggi produk itu, sehingga massa jenis yang diundi tidak membuat waktunya naik turun. Makin tinggi level, waktu untuk label yang sama makin ketat.
 - **Tinggi isi sebanding berat**: kemasan penuh berarti isi mencapai ujung atas bagian bening (tepi jendela, bibir kaleng, atau leher botol), yaitu berat label +10% (minimal +1 g). Mulai level 66, isi sampai titik itu tumpah.
 - Mulai level 61 kemasan bisa bocor (baru ketahuan setelah diisi), mulai level 66 isi berlebih bisa tumpah, dan mulai level 76 cairan tertentu merusak timbangan.
 - **Kerusakan timbangan** (bocor = 50% dari biaya tumpah):
