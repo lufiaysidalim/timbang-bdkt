@@ -59,9 +59,9 @@ Di bawah judul ada tiga tombol menu: **Utama** (`M`), **Info** (`K`), dan **Cred
 | Simpan Permainan | `S` | Pilih slot manual 1 sampai 3 (tombol `1` `2` `3`). |
 | Muat Penyimpanan | `F` | Daftar slot (level, pangkat, skor, kas, tanggal). Tombol ✕ menghapus slot. |
 | Latihan | `G` | Menuju empat latihan. |
-| Level | `L` | Pindah level (perlu password). Permainan yang dimulai dengan memilih level tidak masuk rekor. |
+| Level | `L` | Pindah level (perlu password). Setelah memakai menu Level, rekor tidak tercatat lagi sampai permainan baru dimulai. |
 | Restart | `J` | Mengulang level yang sama dengan produk, label, dan berat kemasan yang sama (tidak diacak ulang). Minta konfirmasi. Kerugian yang sudah terjadi (kontaminasi cairan, kemasan bocor, penuangan berlebih) tetap tercatat di kas walaupun level diulang. |
-| Rekor | `H` | Skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA. |
+| Rekor | `H` | Skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA. Tombol **Reset** (`R`) menghapus rekor setelah konfirmasi (juga mengosongkan Top Score di layar permainan). |
 
 Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak. Di sub-menu (Simpan, Muat, Rekor, dan isi Credit) tombol **Kembali** dan `Esc` kembali ke daftar menu; `Esc` sekali lagi menutup menu.
 
@@ -79,7 +79,7 @@ Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pe
 - Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, dan kombo.
 - Simpanan otomatis dibuat setiap awal level baru. Simpan manual menyalin simpanan otomatis terakhir ke slot yang dipilih, jadi tidak pernah menyimpan di tengah penuangan (mencegah celah "simpan, tuang berisiko, muat ulang"). Simpan manual baru bisa dipakai setelah satu level selesai.
 - Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
-- Rekor (termasuk Top Score) hanya dihitung dari permainan yang dimainkan bertahap level demi level sejak awal. Permainan yang memakai menu Level (pilih level langsung) tidak tercatat, dan penandanya ikut tersimpan di slot simpanan. Skor terbaik juga tidak dihitung dari permainan yang memakai Muat. Latihan dan tantangan harian tidak masuk rekor.
+- Rekor (termasuk Top Score) tercatat selama pemain bermain bertahap level demi level, termasuk permainan hasil Muat. Begitu pemain memakai menu Level untuk melompat ke level tertentu, rekor berhenti tercatat sampai permainan baru dimulai (rekor yang sudah tercatat sebelumnya tidak berubah). Penanda ini ikut tersimpan di slot simpanan. Latihan dan tantangan harian tidak masuk rekor.
 
 ## Narasi naik pangkat
 
