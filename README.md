@@ -81,6 +81,14 @@ Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pe
 - Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
 - Rekor skor hanya dihitung dari permainan tanpa Muat. Level tertinggi, pangkat tertinggi, dan jumlah SEMPURNA dihitung dari permainan utama (bukan Latihan atau tantangan harian).
 
+## Narasi naik pangkat
+
+Saat permainan utama dimulai (Karyawan Magang) dan setiap naik pangkat (level 11, 26, 41, 56, 71, 86), muncul pop-up narasi sebelum perkenalan produk atau aturan baru di level berikutnya. Isinya ucapan selamat, nama pangkat, cerita singkat, dan keterangan simbol di belakang avatar. Efeknya mengikuti pengaturan Efek (tombol `P`):
+
+- Avatar berganti dari pangkat lama ke baru: kemeja, dasi, dan jas berganti lebih dulu (tersapu dari bawah), lalu lingkaran avatar berganti dari tengah, disertai cincin dan kilau.
+- Latar pabrik tumbuh: dari rumah pabrik kecil, gudang dan cerobong, pabrik menengah, tangki dan truk, kawasan modern dan area logistik, pelabuhan dan derek dengan kapal peti kemas, sampai pabrik raksasa dengan jaringan global dan pesawat kargo. Bangunan lama yang diganti memudar, bangunan baru tumbuh.
+- Lanjut dengan `Enter`, `Space`, `Esc`, atau tombol **Lanjut**. Tidak tampil di Latihan, saat Muat, atau saat pindah level lewat password.
+
 ## Bentuk kemasan
 
 Setiap produk punya bentuk kemasan sendiri, tetap dengan bagian bening untuk melihat isi, merek, keterangan kuantitas, angka, dan satuan. Ukuran kemasan menyesuaikan label (jumlah isi, berat bersih, bobot tuntas, atau isi bersih): label kecil = kemasan kecil, label besar = kemasan besar, tetapi selalu muat di antara corong dan timbangan. Ukuran butiran produk tetap untuk tiap produk dan jenis takaran, sama dengan butiran di corong dan yang masuk ke kemasan. Kemasan penuh tepat pada label +10%. Kaca pembesar memperbesar keterangan pada label.
@@ -180,7 +188,7 @@ Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk gan
 3. Pada **Build and deployment**, pilih **Deploy from a branch**, lalu branch `main` dan folder `/ (root)`.
 4. Tunggu beberapa menit. Game bisa dimainkan di `https://NAMAAKUN.github.io/NAMAREPO/`.
 
-Semua gambar permainan sudah tertanam di dalam `index.html`, jadi tidak ada berkas lain yang perlu diunggah. Satu-satunya gambar dari luar adalah kode QR donasi di menu Credit, yang dimuat dari Saweria dan hanya tampil saat perangkat online. Skor terbaik, rekor, dan simpanan tiap pemain disimpan di peramban masing-masing (`localStorage`).
+Semua gambar permainan sudah tertanam di dalam `index.html`, jadi tidak ada berkas lain yang perlu diunggah. Kode QR donasi di menu Credit juga sudah tertanam, jadi tampil tanpa koneksi. Skor terbaik, rekor, dan simpanan tiap pemain disimpan di peramban masing-masing (`localStorage`).
 
 ## Catatan
 
