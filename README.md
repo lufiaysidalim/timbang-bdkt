@@ -83,7 +83,7 @@ Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pe
 
 ## Narasi naik pangkat
 
-Saat permainan utama dimulai (Karyawan Magang) dan setiap naik pangkat (level 11, 26, 41, 56, 71, 86), muncul pop-up narasi sebelum perkenalan produk atau aturan baru di level berikutnya. Isinya ucapan selamat, nama pangkat, cerita singkat, dan keterangan simbol di belakang avatar. Efeknya mengikuti pengaturan Efek (tombol `P`):
+Saat permainan utama dimulai (Karyawan Magang) dan setiap naik pangkat (level 11, 26, 41, 56, 71, 86), muncul pop-up narasi sebelum perkenalan produk atau aturan baru di level berikutnya. Isinya ucapan selamat, nama pangkat, kalimat penutup nama ("perjalanan pun dimulai" untuk Karyawan Magang, "usaha pun berkembang" untuk pangkat lainnya), dan cerita singkat. Efeknya mengikuti pengaturan Efek (tombol `P`):
 
 - Avatar berganti dari pangkat lama ke baru: kemeja, dasi, dan jas berganti lebih dulu (tersapu dari bawah), lalu lingkaran avatar berganti dari tengah, disertai cincin dan kilau.
 - Latar pabrik tumbuh: dari rumah pabrik kecil, gudang dan cerobong, pabrik menengah, tangki dan truk, kawasan modern dan area logistik, pelabuhan dan derek dengan kapal peti kemas, sampai pabrik raksasa dengan jaringan global dan pesawat kargo. Bangunan lama yang diganti memudar, bangunan baru tumbuh.
