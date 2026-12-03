@@ -59,11 +59,11 @@ Di bawah judul ada tiga tombol menu: **Utama** (`M`), **Info** (`K`), dan **Cred
 | Simpan Permainan | `S` | Pilih slot manual 1 sampai 3 (tombol `1` `2` `3`). |
 | Muat Penyimpanan | `F` | Daftar slot (level, pangkat, skor, kas, tanggal). Tombol ✕ menghapus slot. |
 | Latihan | `G` | Menuju empat latihan. |
-| Level | `L` | Pindah level (perlu password). |
-| Restart | `J` | Mengulang level yang sedang dimainkan. |
+| Level | `L` | Pindah level (perlu password). Permainan yang dimulai dengan memilih level tidak masuk rekor. |
+| Restart | `J` | Mengulang level yang sama dengan produk, label, dan berat kemasan yang sama (tidak diacak ulang). Minta konfirmasi. Kerugian yang sudah terjadi (kontaminasi cairan, kemasan bocor, penuangan berlebih) tetap tercatat di kas walaupun level diulang. |
 | Rekor | `H` | Skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA. |
 
-Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak.
+Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak. Di sub-menu (Simpan, Muat, Rekor, dan isi Credit) tombol **Kembali** dan `Esc` kembali ke daftar menu; `Esc` sekali lagi menutup menu.
 
 ### Info
 
@@ -71,7 +71,7 @@ Langsung membuka slide yang dipilih. Pintasan saat daftar tampil: `1` Tampilan P
 
 ### Credit
 
-Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pencipta, Hak Cipta, Donasi (kode QR dan tautan Saweria), Terima Kasih, Kontak. Di dalam salah satu isi, `Esc` kembali ke daftar Credit (di layar sentuh: ketuk lagi tombol Credit).
+Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pencipta, Hak Cipta, Donasi (kode QR dan tautan Saweria), Terima Kasih, Kontak. Di dalam salah satu isi ada tombol **Kembali** (`Esc`) ke daftar Credit. Nomor WhatsApp di Kontak berupa tautan langsung ke `https://wa.me/6281334417788`.
 
 ### Cara kerja simpan
 
@@ -79,7 +79,7 @@ Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pe
 - Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, dan kombo.
 - Simpanan otomatis dibuat setiap awal level baru. Simpan manual menyalin simpanan otomatis terakhir ke slot yang dipilih, jadi tidak pernah menyimpan di tengah penuangan (mencegah celah "simpan, tuang berisiko, muat ulang"). Simpan manual baru bisa dipakai setelah satu level selesai.
 - Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
-- Rekor skor hanya dihitung dari permainan tanpa Muat. Level tertinggi, pangkat tertinggi, dan jumlah SEMPURNA dihitung dari permainan utama (bukan Latihan atau tantangan harian).
+- Rekor (termasuk Top Score) hanya dihitung dari permainan yang dimainkan bertahap level demi level sejak awal. Permainan yang memakai menu Level (pilih level langsung) tidak tercatat, dan penandanya ikut tersimpan di slot simpanan. Skor terbaik juga tidak dihitung dari permainan yang memakai Muat. Latihan dan tantangan harian tidak masuk rekor.
 
 ## Narasi naik pangkat
 
@@ -166,7 +166,7 @@ Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gamba
 | `1` `2` `3` | Pakai bantuan: Target Menimbang, Tambahan Waktu 2x, Perisai Pengaman |
 | `Q` `W` `E` | Beli bantuan |
 | `Esc` | Jeda, menutup menu, atau batal di dialog |
-| `J` | Restart level |
+| `J` | Restart (minta konfirmasi) |
 | `Del` | Reset dari awal (tanpa konfirmasi) |
 | `L` | Pilih level (perlu password) |
 | `M` `K` `N` | Menu Utama, Info, Credit |
