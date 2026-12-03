@@ -8,7 +8,7 @@ Satu file saja (`index.html`), tanpa instalasi, tanpa server, dan bisa dimainkan
 
 Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 
-- **Mulai Main**: permainan penuh 100 level dengan pangkat dari Karyawan Magang sampai CEO.
+- **Mulai Main**: permainan penuh 100 level dengan pangkat dari Karyawan Magang sampai CEO. Urutan awalnya: pilih **tingkat kesulitan** (`1` Mudah, `2` Normal, `3` Sulit), isi **nama pemain** (maksimal 10 karakter, `Esc` untuk kembali), lalu muncul narasi Karyawan Magang.
 - **Latihan Dahulu**: empat latihan tanpa skor, kas, dan kepercayaan, boleh diulang sebanyak mungkin, dengan waktu 150% dari waktu normal dan penjelasan cara bermain sebelum mulai. Pilih dengan tombol angka:
   1. Menakar Jumlah Isi: permen buah, label 5 sampai 10.
   2. Menimbang Berat Bersih: tepung terigu, 10 sampai 40 g.
@@ -29,8 +29,9 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Kurangi**: bekerja seperti tombol tuang tetapi sebagai pengurang (laju dan langkah sama: satu butir untuk produk padat, satu tetes untuk cairan; tahan = makin cepat). Pada bobot tuntas yang dikurangi mengikuti tombol tuang yang terakhir ditekan: Tuang Produk = produk, Tuang Cairan = cairan pengisi.
 - **Poin dan bintang**: poin = 100 dikurangi 10 x persen kelebihan. Bintang: 1 bila ada poin, 2 bila poin 50 atau lebih, 3 bila poin 80 atau lebih. SEMPURNA bila menakar atau menimbang tepat sesuai label; kelebihan sampai 2% dari label masih dianggap SEMPURNA.
 - **Kas awal** permainan utama Rp 2.000 (mode latihan tanpa kas).
-- **Kuis pelabelan**: waktu menjawab 9 sampai 18 detik, menyesuaikan panjang soal dan pilihan jawaban (makin panjang makin lama).
-- **Batas waktu pengemasan**: 150% dari waktu rumus sebelumnya. Mode Latihan tetap 150% dari waktu normal baru ini (jadi 225% dari rumus sebelumnya).
+- **Kuis pelabelan**: muncul sebelum level 3, 8, 13, 18, dan seterusnya (tiap 5 level). Waktu menjawab 9 sampai 18 detik, menyesuaikan panjang soal dan pilihan jawaban (makin panjang makin lama). Jawaban benar mendapat 1 bantuan acak (Target Menimbang, Tambahan Waktu 2x, atau Perisai Pengaman). Jawaban salah atau waktu habis tidak mendapat bantuan dan tidak mengurangi kepercayaan atau kas. Soal diundi dari 30 soal.
+- **Tips dan Trik**: muncul sebelum level 10, 20, 30, dan seterusnya sampai 100 (Tips dan Trik 1 sampai 10, berurutan), berisi saran pengemasan BDKT yang berguna di dunia nyata. Tidak memengaruhi skor, kas, atau kepercayaan. Kuis dan Tips tidak muncul lagi bila level diulang dengan Restart.
+- **Batas waktu pengemasan**: standar (Normal) adalah 150% dari waktu rumus awal. **Tingkat kesulitan** mengalikan waktu itu: Mudah 1,5x, Normal 1x, Sulit 0,8x (hanya permainan utama). Mode Latihan tetap 150% dari waktu Normal (225% dari rumus awal).
 - **Waktu mengikuti label**: pada produk, level, dan mode yang sama, makin besar jumlah isi, berat bersih, bobot tuntas, atau isi bersih (mL) pada label, makin lama waktunya (label yang sama selalu mendapat waktu yang sama). Untuk bobot tuntas, waktu dihitung dari label bobot tuntas ditambah cairan pengisi 20% (batas atas). Untuk cairan, dihitung dari isi bersih (mL) dengan massa jenis tertinggi produk itu, sehingga massa jenis yang diundi tidak membuat waktunya naik turun. Makin tinggi level, waktu untuk label yang sama makin ketat.
 - **Tinggi isi sebanding berat**: kemasan penuh berarti isi mencapai ujung atas bagian bening (tepi jendela, bibir kaleng, atau leher botol), yaitu berat label +10% (minimal +1 g). Mulai level 66, isi sampai titik itu tumpah.
 - Mulai level 61 kemasan bisa bocor (baru ketahuan setelah diisi), mulai level 66 isi berlebih bisa tumpah, dan mulai level 76 cairan tertentu merusak timbangan.
@@ -56,14 +57,15 @@ Di bawah judul ada tiga tombol menu: **Utama** (`M`), **Info** (`K`), dan **Cred
 
 | Menu | Tombol | Fungsi |
 |---|---|---|
-| Permainan Baru | `A` | Mulai dari level 1. Minta konfirmasi bila ada permainan berjalan. |
+| Permainan Baru | `A` | Mulai dari level 1 (pilih tingkat kesulitan dan isi nama lagi). Minta konfirmasi bila ada permainan berjalan. Tombol `Del` mengulang dari awal dengan pemain dan tingkat yang sama, tanpa konfirmasi. |
 | Lanjutkan Permainan | `D` | Memuat simpanan otomatis terakhir. Muncul hanya bila ada simpanan. |
 | Simpan Permainan | `S` | Pilih slot manual 1 sampai 3 (tombol `1` `2` `3`). |
 | Muat Penyimpanan | `F` | Daftar slot (level, pangkat, skor, kas, tanggal). Tombol ✕ menghapus slot. |
 | Latihan | `G` | Menuju empat latihan. |
 | Level | `L` | Pindah level (perlu password). Setelah memakai menu Level, rekor tidak tercatat lagi sampai permainan baru dimulai. |
-| Restart | `J` | Mengulang level yang sama dengan produk, label, dan berat kemasan yang sama (tidak diacak ulang). Minta konfirmasi. Kerugian yang sudah terjadi (kontaminasi cairan, kemasan bocor, penuangan berlebih) tetap tercatat di kas walaupun level diulang. |
-| Rekor | `H` | Skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA. Tombol **Reset** (`R`) menghapus rekor setelah konfirmasi (juga mengosongkan Top Score di layar permainan). |
+| Restart | `J` | Mengulang level yang sama dengan produk, label, dan berat kemasan yang sama (tidak diacak ulang). Minta konfirmasi. Kerugian yang sudah terjadi (kontaminasi cairan, kemasan bocor, penuangan berlebih) tetap tercatat di kas walaupun level diulang. Tidak bisa dipakai setelah level berhasil (layar hasil dengan hasil Pas atau SEMPURNA), supaya skor level yang sama tidak bisa diulang. Tekan Lanjut untuk ke level berikutnya. |
+| Rekor | `H` | Tiga kolom (Mudah, Normal, Sulit): skor terbaik, level tertinggi, pangkat tertinggi, jumlah SEMPURNA dalam satu permainan, beserta nama pemegang rekornya. Tombol **Reset** (`R`) meminta pilihan tingkat (`1` `2` `3`), lalu konfirmasi "Apakah kamu yakin akan mereset rekor?" (Ya `Enter` / Tidak `Space`). Mereset satu tingkat juga mengosongkan Top Score tingkat itu. |
+| Rapor Pemain | `R` | Statistik pemain (menurut nama) dari permainan utama: persentase takaran tepat (SEMPURNA), rata-rata selisih dari label, jumlah kurang dan berlebih, waktu habis dan kontaminasi, produk yang paling sering salah, dan satu saran latihan. |
 
 Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak. Di sub-menu (Simpan, Muat, Rekor, dan isi Credit) tombol **Kembali** dan `Esc` kembali ke daftar menu; `Esc` sekali lagi menutup menu.
 
@@ -78,10 +80,10 @@ Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pe
 ### Cara kerja simpan
 
 - Disimpan di peramban (`localStorage`), jadi per perangkat dan per peramban. Data hilang bila data situs dihapus atau memakai mode privat.
-- Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, dan kombo.
+- Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, kombo, nama pemain, tingkat kesulitan, dan jumlah SEMPURNA permainan itu.
 - Simpanan otomatis dibuat setiap awal level baru. Simpan manual menyalin simpanan otomatis terakhir ke slot yang dipilih, jadi tidak pernah menyimpan di tengah penuangan (mencegah celah "simpan, tuang berisiko, muat ulang"). Simpan manual baru bisa dipakai setelah satu level selesai.
 - Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
-- Rekor (termasuk Top Score) tercatat selama pemain bermain bertahap level demi level, termasuk permainan hasil Muat. Begitu pemain memakai menu Level untuk melompat ke level tertentu, rekor berhenti tercatat sampai permainan baru dimulai (rekor yang sudah tercatat sebelumnya tidak berubah). Penanda ini ikut tersimpan di slot simpanan. Latihan dan tantangan harian tidak masuk rekor.
+- Rekor dicatat terpisah untuk tiap tingkat kesulitan beserta nama pemain, dan Top Score di layar permainan mengikuti tingkat yang sedang dimainkan. Rekor tercatat selama pemain bermain bertahap level demi level, termasuk permainan hasil Muat (nama dan tingkat ikut tersimpan). Begitu pemain memakai menu Level untuk melompat ke level tertentu, rekor berhenti tercatat sampai permainan baru dimulai (rekor yang sudah tercatat sebelumnya tidak berubah). Penanda ini ikut tersimpan di slot simpanan. Latihan dan tantangan harian tidak masuk rekor.
 
 ## Narasi naik pangkat
 
@@ -172,7 +174,7 @@ Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gamba
 | `Del` | Reset dari awal (tanpa konfirmasi) |
 | `L` | Pilih level (perlu password) |
 | `M` `K` `N` | Menu Utama, Info, Credit |
-| `A` `D` `S` `F` `G` `H` | Menu Utama: Permainan Baru, Lanjutkan, Simpan, Muat, Latihan, Rekor |
+| `A` `D` `S` `F` `G` `H` `R` | Menu Utama: Permainan Baru, Lanjutkan, Simpan, Muat, Latihan, Rekor, Rapor Pemain |
 | `1`-`9`, `0` | Di menu Info: lompat ke slide. Di menu Credit: `1`-`7`. |
 | `Home` | Kembali ke menu awal (konfirmasi: `Enter` = Ya, `Space` = Tidak) |
 | `I` `O` `P` | Suara, Getar, Efek |
