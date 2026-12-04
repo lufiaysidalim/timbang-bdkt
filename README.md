@@ -25,10 +25,15 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 - **Bobot tuntas**: untung = 10% x nilai bobot tuntas (hanya produk utama, bukan 10% x berat bersih). Kelebihan cairan pengisi dihargai Rp 20 per gram dan mengurangi untung. Kelebihan produk utama (jamur, buah, sarden) tetap mengurangi untung sesuai harga produknya, dan bila lebih dari bobot tuntas +10% untung habis dan kas berkurang. Sebelum level 66 belum ada aturan tumpah, jadi kelebihan bisa sangat banyak sampai merugikan kas.
 - **Mode Latihan**: tidak ada produk tumpah, hanya informasi bahwa menimbang berlebih mengurangi untung di permainan utama.
 - **Satuan**: berat bersih dan bobot tuntas memakai g (gram), isi bersih memakai mL, dan massa jenis cairan memakai g/mL. Mode jumlah isi (permen, wafer, coklat) hanya menampilkan angka tanpa satuan di belakangnya. Butiran permen pada mode jumlah dibuat kecil (setara ukuran butiran produk lain) dan kemasannya menyesuaikan jumlah butir.
-- **Harga bantuan** (memotong kas): Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000.
+- **Harga bantuan** (memotong kas, dibeli di **Toko**): Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000.
+- **Toko**: tombol berbentuk ruko di kiri bawah area permainan (atau tombol `0`). Hanya ada di permainan utama (saat bermain atau di layar hasil level). Membuka Toko saat bermain otomatis menjeda permainan. Lihat bagian [Toko](#toko).
+- **Daya baca timbangan**: pembacaan timbangan dibulatkan sesuai daya baca, yaitu 2 g di permainan utama (naik lewat Toko sampai 0,1 g) dan 1 g di Latihan.
 - **Kurangi**: bekerja seperti tombol tuang tetapi sebagai pengurang (laju dan langkah sama: satu butir untuk produk padat, satu tetes untuk cairan; tahan = makin cepat). Pada bobot tuntas yang dikurangi mengikuti tombol tuang yang terakhir ditekan: Tuang Produk = produk, Tuang Cairan = cairan pengisi.
 - **Poin dan bintang**: poin = 100 dikurangi 10 x persen kelebihan. Bintang: 1 bila ada poin, 2 bila poin 50 atau lebih, 3 bila poin 80 atau lebih. SEMPURNA bila menakar atau menimbang tepat sesuai label; kelebihan sampai 2% dari label masih dianggap SEMPURNA.
-- **Kas awal** permainan utama Rp 2.000 (mode latihan tanpa kas).
+- **Kas awal** permainan utama menurut tingkat kesulitan: Mudah Rp 2.000, Normal Rp 1.000, Sulit Rp 0 (mode latihan tanpa kas).
+- **Efek segel**: setiap kali menekan Kemas muncul efek singkat sesuai kemasan (stempel segel untuk permen, wafer, coklat, ubi, tepung, dan jamur; tutup untuk kacang; tutup kaleng untuk buah dan sarden; tutup botol untuk kecap, minyak, dan air). Hasil tampil sesudah efek selesai.
+- **Rapor Pemain** menyimpan 2 permainan: permainan terakhir yang berakhir (kalah atau menang) dan permainan yang sedang berjalan (kosong bila belum dimulai), ditampilkan berdampingan beserta perbandingannya.
+- **Kartu Bagikan** memuat nama, pangkat, tingkat kesulitan, skor, level, kas, dan produk yang sudah dibuka. Makin tinggi pangkat makin mewah: Karyawan Magang sangat sederhana, naik bertahap dengan bingkai, permata, dan kilau, sampai CEO dengan mahkota, sinar, serta emas dan permata.
 - **Kuis pelabelan**: muncul sebelum level 3, 8, 13, 18, dan seterusnya (tiap 5 level). Waktu menjawab 9 sampai 18 detik, menyesuaikan panjang soal dan pilihan jawaban (makin panjang makin lama). Jawaban benar mendapat 1 bantuan acak (Target Menimbang, Tambahan Waktu 2x, atau Perisai Pengaman). Jawaban salah atau waktu habis tidak mendapat bantuan dan tidak mengurangi kepercayaan atau kas. Soal diundi dari 30 soal.
 - **Tips dan Trik**: muncul sebelum level 10, 20, 30, dan seterusnya sampai 100 (Tips dan Trik 1 sampai 10, berurutan), berisi saran pengemasan BDKT yang berguna di dunia nyata. Tidak memengaruhi skor, kas, atau kepercayaan. Kuis dan Tips tidak muncul lagi bila level diulang dengan Restart.
 - **Batas waktu pengemasan**: standar (Normal) adalah 150% dari waktu rumus awal. **Tingkat kesulitan** mengalikan waktu itu: Mudah 1,5x, Normal 1x, Sulit 0,7x (hanya permainan utama). Mode Latihan tetap 150% dari waktu Normal (225% dari rumus awal).
@@ -39,15 +44,46 @@ Buka `index.html` di peramban, atau gunakan tautan GitHub Pages repositori ini.
 
 | Cairan | Bocor | Tumpah |
 |---|---|---|
-| Kecap (Lv 76) | Rusak ringan, Rp 1.000 | Rusak ringan, Rp 2.000 |
-| Minyak (Lv 86) | Rusak ringan, Rp 2.000 | Rusak berat, Rp 4.000 |
-| Air mineral (Lv 96) | Rusak berat, Rp 3.000 | Rusak fatal, Rp 6.000 |
+| Kecap (level 76) | Rusak ringan, Rp 1.000 | Rusak ringan, Rp 2.000 |
+| Minyak (level 86) | Rusak ringan, Rp 2.000 | Rusak berat, Rp 4.000 |
+| Air mineral (level 96) | Rusak berat, Rp 3.000 | Rusak fatal, Rp 6.000 |
 
   Bocor atau tumpah produk padat Rp 500 dan cairan lain Rp 1.000. Saat kejadian muncul kartu keterangan beserta ikon kerusakan, dan seluruh kotak area permainan berkedip transparan sebagai peringatan (ikut pengaturan Efek, tombol `P`).
 - **Kalah** jika kepercayaan 0%, kas negatif 5 level berturut-turut, atau level 100 selesai dengan kas negatif.
 - **Menang** jika level 100 selesai dengan kas positif.
 
 Penjelasan lengkap dengan gambar ada di menu **Info** di dalam game (tombol `K`).
+
+## Toko
+
+Dibuka dengan tombol ruko di kiri bawah area permainan atau tombol `0` (lencana angka 0 di kiri bawah ikon). Di sebelah kanannya ada tombol bulat **Tera Ulang** (segi lima bertulisan TU, pintasan `U`) untuk tera ulang langsung. Semua pembelian dan upgrade, termasuk tombol Tera Ulang, meminta konfirmasi "apakah ingin membeli / upgrade ... dengan biaya ...?" (**Ya** = `Enter`, **Tidak** = `Space`). Bila kas kurang, tombol dinonaktifkan dan muncul keterangan "Kas kurang". `Esc` atau `0` menutup Toko. Di dalam Toko, `Q` `W` `E` membeli bantuan, `U` tera ulang, dan upgrade memakai `1` Marketing, `2` Kemasan, `3` Daya Baca, `4` Ketahanan. Menu **Info** slide pertama (Tampilan dan Toko) memuat tampilan mini Toko beserta fungsi tiap tombolnya. Toko tidak tersedia di Latihan.
+
+| Isi Toko | Keterangan |
+|---|---|
+| Bantuan | Target Menimbang Rp 1.500, Tambahan Waktu 2x Rp 2.000, Perisai Pengaman Rp 3.000. |
+| Tera Ulang | Tiap level timbangan bergeser 0,1% dari pembacaan sebenarnya (level 100 tanpa tera ulang = 10%). Pembacaan 100 g berarti isi sebenarnya 100 g + pergeseran, misalnya 110 g, sehingga takaran berlebih dan untung berkurang. Biaya tera ulang tergantung jarak level dari tera ulang sebelumnya (awal permainan dihitung dari level 0): 0 sampai 5 level Rp 0; lebih dari itu timbangan harus direparasi: 6 sampai 10 Rp 200, 11 sampai 20 Rp 500, 21 sampai 40 Rp 1.000, 41 sampai 60 Rp 2.000, lebih dari 60 Rp 4.000. Setelah tera ulang pergeseran kembali 0%. |
+| Marketing (untung) | Upgrade 1: untung 120% dari standar (Rp 1.000). Upgrade 2: 150% (Rp 2.000). Upgrade 3: 200% (Rp 4.000). Hanya menaikkan untung standar (10% nilai takaran); pengurang akibat kelebihan isi tidak berubah. |
+| Kemasan (risiko bocor) | Upgrade 1: risiko bocor turun 25% (Rp 1.000). Upgrade 2: 50% (Rp 2.000). Upgrade 3: 100%, tidak ada kemasan bocor lagi (Rp 4.000). Berlaku mulai kemasan berikutnya. |
+| Daya Baca Timbangan | Awal 2 g (Latihan 1 g). Upgrade 1: 1 g (Rp 1.000). Upgrade 2: 0,5 g (Rp 2.000). Upgrade 3: 0,1 g (Rp 4.000). Angka di timbangan dibulatkan sesuai daya baca, sedangkan penilaian memakai berat sebenarnya. |
+| Ketahanan | Upgrade 1 (Rp 2.000): bocor atau tumpah produk padat dan cairan pengisi tanpa biaya pembersihan. Upgrade 2 (Rp 4.000): ditambah kecap dan minyak, tanpa biaya pembersihan dan tanpa kerusakan. Upgrade 3 (Rp 8.000): ditambah air mineral. |
+
+Upgrade bertahap (1, lalu 2, lalu 3), masing-masing dibayar sendiri, dan ikut tersimpan di slot simpanan. Upgrade dan tera ulang dimulai dari nol setiap permainan baru.
+
+## Kode Unik
+
+Setiap perangkat (peramban) mendapat Kode Unik 6 karakter yang dibuat sekali, saat game pertama kali dibuka, lalu disimpan permanen di `localStorage` (dengan cadangan cookie). Kode tampil kecil di kanan bawah menu Credit > **Tentang Game**, dan di kanan bawah gambar kartu skor saat **Bagikan**. Kode ditulis langsung tanpa label. Menu Tentang Game juga memuat catatan update: ini versi pertama yang diluncurkan secara umum, setelah penyempurnaan dari versi Beta.
+
+Susunan kode: tahun (2 angka terakhir), bulan, hari, jam, menit, detik, masing-masing satu karakter dengan urutan acuan:
+
+| Nilai | Karakter |
+|---|---|
+| 1 sampai 9 | `1` sampai `9` |
+| 10 | `0` |
+| 11 sampai 36 | `a` sampai `z` |
+| 37 sampai 62 | `A` sampai `Z` |
+| 0 (tahun 00, jam, menit, atau detik 00) | `Z` |
+
+Contoh: 4 Desember 2026 pukul 13:59:37 menjadi `pb4cWA`. Tahun di atas 62 (2063 ke atas) dihitung modulo 63. Kode hilang bila data situs dihapus, kecuali cookie masih ada.
 
 ## Menu, simpan, dan rekor
 
@@ -75,12 +111,12 @@ Langsung membuka slide yang dipilih. Pintasan saat daftar tampil: `1` Tampilan P
 
 ### Credit
 
-Pintasan `1` sampai `7`: Tentang Game (versi dan tanggal rilis), Tujuan Game, Pencipta, Hak Cipta, Donasi (kode QR dan tautan Saweria), Terima Kasih, Kontak. Di dalam salah satu isi ada tombol **Kembali** (`Esc`) ke daftar Credit. Nomor WhatsApp di Kontak berupa tautan langsung ke `https://wa.me/6281334417788`.
+Pintasan `1` sampai `7`: Tentang Game (versi, tanggal rilis, dan Kode Unik yang tertulis kecil di kanan bawah), Tujuan Game, Pencipta, Hak Cipta, Donasi (kode QR dan tautan Saweria), Terima Kasih, Kontak. Di dalam salah satu isi ada tombol **Kembali** (`Esc`) ke daftar Credit. Nomor WhatsApp di Kontak berupa tautan langsung ke `https://wa.me/6281334417788`.
 
 ### Cara kerja simpan
 
 - Disimpan di peramban (`localStorage`), jadi per perangkat dan per peramban. Data hilang bila data situs dihapus atau memakai mode privat.
-- Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, kombo, nama pemain, tingkat kesulitan, dan jumlah SEMPURNA permainan itu.
+- Yang disimpan: level, skor, kas, kepercayaan, jumlah bantuan, rangkaian SEMPURNA, hitungan level kas negatif berturut-turut, kombo, nama pemain, tingkat kesulitan, jumlah SEMPURNA permainan itu, serta upgrade Toko (Marketing, Kemasan, Daya Baca, Ketahanan) dan level tera ulang terakhir.
 - Simpanan otomatis dibuat setiap awal level baru. Simpan manual menyalin simpanan otomatis terakhir ke slot yang dipilih, jadi tidak pernah menyimpan di tengah penuangan (mencegah celah "simpan, tuang berisiko, muat ulang"). Simpan manual baru bisa dipakai setelah satu level selesai.
 - Setelah Muat, level dimulai lagi dari awal level itu (kuis, tips, dan perkenalan produk mengikuti aturan level tersebut).
 - Rekor dicatat terpisah untuk tiap tingkat kesulitan beserta nama pemain, dan Top Score di layar permainan mengikuti tingkat yang sedang dimainkan. Rekor tercatat selama pemain bermain bertahap level demi level, termasuk permainan hasil Muat (nama dan tingkat ikut tersimpan). Begitu pemain memakai menu Level untuk melompat ke level tertentu, rekor berhenti tercatat sampai permainan baru dimulai (rekor yang sudah tercatat sebelumnya tidak berubah). Penanda ini ikut tersimpan di slot simpanan. Latihan dan tantangan harian tidak masuk rekor.
@@ -114,7 +150,7 @@ Setiap produk punya bentuk kemasan sendiri, tetap dengan bagian bening untuk mel
 
 ## Bobot butir, label, dan urutan produk
 
-Bobot tiap butir diundi acak dalam rentang berikut (dan massa jenis cairan diundi per ronde). Timbangan membaca 0,1 g.
+Bobot tiap butir diundi acak dalam rentang berikut (dan massa jenis cairan diundi per ronde). Berat sebenarnya dihitung 0,1 g; yang tampil di timbangan dibulatkan sesuai daya baca (lihat Toko).
 
 | Produk | Bobot butir / massa jenis | Label (di luar mode jumlah) |
 |---|---|---|
@@ -135,7 +171,7 @@ X adalah bilangan bulat yang membuat label tetap berada di rentang level (tabel 
 
 Rentang label per level:
 
-| Jenis label | Sebelum Lv 31 | Lv 31 - 45 | Lv 46 - 70 | Lv 71 ke atas |
+| Jenis label | Sebelum level 31 | level 31 - 45 | level 46 - 70 | level 71 ke atas |
 |---|---|---|---|---|
 | Jumlah isi | 2 - 10 | 5 - 20 | 10 - 25 | 10 - 25 |
 | Berat bersih | 10 - 50 g | 10 - 50 g | 25 - 75 g | 50 - 100 g |
@@ -150,7 +186,7 @@ Urutan produk: Tepung terigu diperkenalkan pada level 11 dan Keripik ubi (lebih 
 
 ## Bagikan skor
 
-Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gambar kartu skor (judul game, avatar dan pangkat, skor, jumlah level selesai, kas, kemasan produk yang sudah dibuka):
+Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gambar kartu skor (judul game, avatar dan pangkat, skor, jumlah level selesai, kas, kemasan produk yang sudah dibuka, dan Kode Unik tertulis kecil di kanan bawah gambar):
 
 > Game Pengemasan BDKT: skor ..., pangkat ..., ... level pengemasan, penakaran dan penimbangan BDKT berhasil. Bisa kalahkan saya? https://lufiaysidalim.github.io/timbang-bdkt/
 
@@ -168,7 +204,10 @@ Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gamba
 | `Y` | Ganti kemasan (1x per level, kecuali kemasan bocor) |
 | `T` | Tare |
 | `1` `2` `3` | Pakai bantuan: Target Menimbang, Tambahan Waktu 2x, Perisai Pengaman |
-| `Q` `W` `E` | Beli bantuan |
+| `Q` `W` `E` | Beli bantuan (pintasan, tanpa membuka Toko) |
+| `0` | Buka atau tutup Toko |
+| `U` | Tera Ulang (dengan konfirmasi) |
+| `1` `2` `3` `4` (di dalam Toko) | Upgrade Marketing, Kemasan, Daya Baca, Ketahanan |
 | `Esc` | Jeda, menutup menu, atau batal di dialog |
 | `J` | Restart (minta konfirmasi) |
 | `Del` | Reset dari awal (tanpa konfirmasi) |
@@ -179,9 +218,9 @@ Di layar akhir permainan, tombol **Bagikan** mengirim teks berikut beserta gamba
 | `Home` | Kembali ke menu awal (konfirmasi: `Enter` = Ya, `Space` = Tidak) |
 | `I` `O` `P` | Suara, Getar, Efek |
 
-Tata letak dari atas: ikon Home dan judul, baris menu (Utama, Info, Credit), bar kepercayaan, area permainan, lalu bar waktu dengan tombol **Jeda** di kanannya. Tombol Level, Reset, dan Restart tidak lagi ada di bawah area permainan (Level dan Restart ada di menu Utama, Reset diganti Permainan Baru atau tombol `Del`).
+Tata letak dari atas: ikon Home dan judul, baris menu (Utama, Info, Credit), bar kepercayaan, area permainan (tombol **Toko** berbentuk ruko di kiri bawah, di bawah tombol Suara, Getar, Efek), bar waktu dengan tombol **Jeda** di kanannya, tombol permainan, lalu tulisan `mildandtheproject@2027` rata tengah. Tombol pembelian bantuan sudah pindah ke Toko, sehingga area permainan lebih tinggi. Tombol Level, Reset, dan Restart tidak lagi ada di bawah area permainan (Level dan Restart ada di menu Utama, Reset diganti Permainan Baru atau tombol `Del`).
 
-Tampilan menyesuaikan perangkat. Di browser HP (layar sentuh, posisi potret) area permainan dibuat lebih tinggi (sekitar 1,2:1) sehingga timbangan, corong produk dan cairan pengisi, serta kemasan tampil lebih besar. Tombol bantuan di kanan dan tombol bulat Suara, Getar, Efek di kiri diperbesar 150% dan disusun vertikal rapi, semua tombol di bawah kotak permainan dibuat 140% lebih tinggi, dan kemasan sedikit lebih besar. Tampilan browser desktop tidak berubah.
+Tampilan menyesuaikan perangkat. Di browser HP (layar sentuh, posisi potret) area permainan dibuat lebih tinggi (sekitar 1,2:1) sehingga timbangan, corong produk dan cairan pengisi, serta kemasan tampil lebih besar. Tombol bantuan di kanan dan tombol bulat Suara, Getar, Efek serta Toko di kiri diperbesar dan disusun vertikal rapi, semua tombol di bawah kotak permainan dibuat 140% lebih tinggi, dan kemasan sedikit lebih besar. Tampilan browser desktop tidak berubah.
 
 Di layar sentuh: tekan dan tahan kemasan untuk menuang, ketuk dua kali untuk ganti produk atau cairan, geser atas untuk Tare, kiri untuk Kurangi, bawah untuk Ganti, dan kanan untuk Kemas. Tombol Kurangi di layar juga bisa ditahan.
 
