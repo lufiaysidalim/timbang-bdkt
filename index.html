@@ -703,10 +703,11 @@ function doSpill(){const p=s.pr,liq=s.fluid||(s.m2==="tuntas"&&s.lqOn);let cost=
 const ALC={leak:["rgba(255,170,0,.30)","rgba(255,170,0,.95)","1.7s"],d1:["rgba(255,140,0,.34)","rgba(255,120,0,.95)","2s"],d2:["rgba(255,85,20,.38)","rgba(255,70,20,.95)","2.3s"],d3:["rgba(255,25,50,.44)","rgba(255,25,50,1)","2.8s"],kontam:["rgba(160,90,30,.38)","rgba(190,110,40,.95)","2s"],waktu:["rgba(255,40,60,.34)","rgba(255,40,60,.95)","1.8s"]};
 function alertFx(k){const a=$("alr");if(!a)return;a.classList.remove("on");if(!k||!fx)return;const c=ALC[k];a.style.setProperty("--ac",c[0]);a.style.setProperty("--ab",c[1]);a.style.setProperty("--ad",c[2]);void a.offsetWidth;a.classList.add("on")}
 /* teks */
-let _ovH=0;
-function ov(show,t,h,b1,c,b2){try{setMt()}catch(e){}const was=$("ov").hidden;$("ov").classList.toggle("ctr",s.mode==="label");$("ov").hidden=!show;if(!show){_ovH=0;$("ov").firstElementChild.style.minHeight="";return}if(was){_ovH=0;$("ov").firstElementChild.style.minHeight=""}$("ob").hidden=false;$("ot").className="";const col=c||"var(--accent)";$("ot").textContent=t;$("ot").style.color=col;$("ox").innerHTML=h;$("ob").textContent=b1;$("ov").firstElementChild.style.borderColor=col;
+let _ovT=null;
+function ovRst(){const o=$("ov"),d=o.firstElementChild;_ovT=null;o.style.alignItems="";d.style.marginTop="";d.style.maxHeight="";d.style.minHeight=""}
+function ov(show,t,h,b1,c,b2){try{setMt()}catch(e){}const was=$("ov").hidden;let pre=null;if(!was&&show&&s.mode==="label"){const d0=$("ov").firstElementChild;pre=d0.getBoundingClientRect().top-$("ov").getBoundingClientRect().top}$("ov").classList.toggle("ctr",s.mode==="label");$("ov").hidden=!show;if(!show){ovRst();return}if(was)ovRst();$("ob").hidden=false;$("ot").className="";const col=c||"var(--accent)";$("ot").textContent=t;$("ot").style.color=col;$("ox").innerHTML=h;$("ob").textContent=b1;$("ov").firstElementChild.style.borderColor=col;
  $("ob2").hidden=!b2;$("ob2").disabled=false;if(b2)$("ob2").textContent=b2;if(b2&&s.mode==="over"&&/^Bagikan/.test(b2))shGate(b2);$("ob").focus({preventScroll:true});
- if(["label","result","over"].includes(s.mode)){const d=$("ov").firstElementChild;d.style.minHeight="";const hh=Math.min(d.offsetHeight,$("ov").clientHeight);_ovH=Math.max(_ovH,hh);d.style.minHeight=_ovH+"px"}}
+ if(pre!==null){const o=$("ov"),d=o.firstElementChild,pad=parseFloat(getComputedStyle(o).paddingTop)||0,mt=Math.max(0,pre-pad);o.style.alignItems="flex-start";d.style.marginTop=mt+"px";d.style.maxHeight="calc(100% - "+mt+"px)"}}
 function shGate(lbl){const b=$("ob2");if(_shf)return;const p=_shp;b.disabled=true;b.textContent="Menyiapkan kartu...";(p||Promise.resolve()).then(()=>{if(s.mode!=="over"||_shp!==p||$("ob2").hidden)return;b.disabled=false;b.textContent=_shf?lbl:"Bagikan teks (Space)"})}
 function showMenu(){s.prac=false;s.mode="menu";ov(true,"Game Pengemasan BDKT","<p>Isi kemasan dengan produk sampai jumlah isi, berat bersih, bobot tuntas, atau isi bersih (mL) tepat sesuai label. Gunakan timbangan elektronik, Tare, dan massa jenis untuk produk cair.</p><p>Isi kurang menurunkan kepercayaan, isi berlebih menaikkan kepercayaan tetapi mengurangi untung, dan waktu habis menurunkan kepercayaan (produk yang belum dikemas juga merugikan kas). Kumpulkan skor dan kas, naik jabatan sampai CEO, dan tamatkan level 100 dengan kas positif. Kalah jika kepercayaan 0%, kas negatif 5 level berturut-turut, atau tamat level 100 dengan kas negatif.</p><p>Baru mulai? Pilih <b>Latihan Dahulu</b> untuk berlatih empat jenis takaran (jumlah isi, berat bersih, bobot tuntas, isi bersih) tanpa penalti.</p>","Mulai Main (Enter)",null,"Latihan Dahulu (Space)")}
 const PMD=[["jumlah","Menakar Jumlah Isi","permen","Permen buah · isi 5 sampai 10 butir"],["berat","Menimbang Berat Bersih","tepung","Tepung terigu · berat bersih 10 sampai 40 g"],["tuntas","Menimbang Bobot Tuntas","jamur","Jamur kancing · bobot tuntas 10 sampai 40 g"],["volume","Menimbang Isi Bersih","air","Air mineral · isi bersih 20 sampai 60 mL (massa jenis 1,111 g/mL)"]];
@@ -886,13 +887,13 @@ if(!okI(SIMG)){
  g.fillStyle=lg(CX-100,0,CX+100,0,["#9aa4b8","#f4f7fc","#9aa4b8"]);rr(CX-104,PLAT,208,12,5);g.fill();g.fillStyle="rgba(255,255,255,.35)";g.fillRect(CX-90,PLAT+1,180,2);
  g.fillStyle="#10200c";rr(CX-136,PLAT+30,272,78,8);g.fill();const lcd=tick&&Math.floor(now*4)%2?"#e6a39a":"#b7d99a";g.fillStyle=lg(0,PLAT+34,0,PLAT+104,[lcd,"#9bc27a"]);rr(CX-130,PLAT+34,260,70,5);g.fill();
  g.save();g.beginPath();g.rect(CX-130,PLAT+34,260,70);g.clip();g.fillStyle="rgba(255,255,255,.18)";g.beginPath();g.moveTo(CX-130,PLAT+34);g.lineTo(CX-10,PLAT+34);g.lineTo(CX-60,PLAT+104);g.lineTo(CX-130,PLAT+104);g.fill();g.restore();
- g.fillStyle="#1a2b12";g.textAlign="right";let v=shown();if(scRes()>=1&&s.level>=4&&s.mode==="play"&&Math.sin(now*9)>.97)v+=.1;
+ g.fillStyle="#1a2b12";g.textAlign="right";let v=scUnst(shown(),now);
  if(s.mode==="menu"||s.mode==="label"){g.font="bold 36px 'Courier New',monospace";g.fillText("--.-",CX+96,PLAT+84)}else{g.font="bold 42px 'Courier New',monospace";g.fillText(scTxt(v),CX+96,PLAT+86)}
  g.font="bold 16px 'Courier New',monospace";g.fillText("g",CX+120,PLAT+86);if(s.tare){g.textAlign="left";g.font="bold 11px sans-serif";g.fillText("TARE",CX-122,PLAT+50)}
  g.textAlign="center";g.fillStyle="#3a4358";g.font="bold 11px sans-serif";g.fillText("Timbangan elektronik · bertanda tera sah",CX,PLAT+128);[-60,-30,0].forEach(d=>{g.fillStyle="#6a7388";g.beginPath();g.arc(CX+d,PLAT+142,6,0,7);g.fill()});
 }else{
 const ks=.78;g.save();g.translate(CX-180*ks,PLAT-54*ks);g.scale(ks,ks);g.drawImage(SIMG,0,0,360,260);
- const mn0=s.mode==="menu"||s.mode==="label";let vv=shown();if(scRes()>=1&&s.level>=4&&s.mode==="play"&&Math.sin(now*9)>.97)vv+=.1;vv=Math.max(0,vv);const txt=scTxt(mn0?0:vv).replace(".",",");
+ const mn0=s.mode==="menu"||s.mode==="label";let vv=scUnst(shown(),now);vv=Math.max(0,vv);const txt=scTxt(mn0?0:vv).replace(".",",");
  g.textAlign="center";g.font="800 44px 'JetBrains Mono','Courier New',monospace";g.shadowColor="#10b981";g.shadowBlur=10;g.fillStyle=tick&&Math.floor(now*4)%2?"#fb7185":"#10b981";g.fillText(txt+" g",180,185);g.shadowBlur=0;
  if(s.tare){g.textAlign="left";g.font="800 12px sans-serif";g.fillStyle="#34d399";g.shadowColor="#10b981";g.shadowBlur=6;g.fillText("TARE",84,141);g.shadowBlur=0}
  g.fillStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(72,122);g.lineTo(195,122);g.lineTo(145,200);g.lineTo(72,200);g.fill();g.restore();
@@ -1127,6 +1128,8 @@ const mkm=()=>MKM[(s.shp&&s.shp.mk)|0];
 const pkr=()=>{const n=(s.shp&&s.shp.pk)|0;return n?PKT[n-1][0]:0};
 const scRes=()=>s.prac?1:SHR[(s.shp&&s.shp.dy)|0];
 const scDrift=()=>s.prac||s.daily?0:.001*Math.max(0,curLv()-(s.calLv||0));
+/* berat di antara 0,4 sampai 0,6 daya baca: angka timbangan tidak stabil, bolak-balik antara kelipatan bawah dan atas */
+function scUnst(v,now){if(s.mode!=="play")return v;const r=scRes(),q=v/r,fl=Math.floor(q+1e-9),f=q-fl;if(f>=.4-1e-9&&f<=.6+1e-9)return(Math.sin(now*7.3)+Math.sin(now*3.1)>0?fl+1:fl)*r;return v}
 function scTxt(v){const r=scRes();v=Math.max(0,v);return(Math.round(v/r+1e-9)*r).toFixed(r<1?1:0)}
 function cleanFree(){const k=(s.shp&&s.shp.kt)|0,p=s.pr;if(s.m2==="volume")return p.id==="air"?k>=3:k>=2;return k>=1}
 function teraInfo(){const gap=Math.max(0,curLv()-(s.calLv||0));const cost=gap<=5?0:gap<=10?200:gap<=20?500:gap<=40?1000:gap<=60?2000:4000;return{gap,cost,fix:gap>5}}
