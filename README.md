@@ -107,7 +107,7 @@ Konfirmasi memakai `Enter` = Ya dan `Space` = Tidak. Di sub-menu (Simpan, Muat, 
 
 ### Info
 
-Langsung membuka slide yang dipilih. Pintasan saat daftar tampil: `1` Tampilan Permainan, `2` Tombol Permainan (kontrol, bantuan, dan pintasan digabung), `3` Cara Bermain, `4` Kepercayaan dan Untung, `5` Skor dan Bonus, `6` Mode Latihan, `7` Produk, `8` Pangkat, `9` Aturan Khusus, `0` Menang dan Kalah. Urutan slide sama dengan urutan daftar ini. Di dalam slide: panah kiri dan kanan untuk pindah, `Esc` untuk keluar.
+Langsung membuka slide yang dipilih. Pintasan saat daftar tampil: `1` Tampilan Permainan, `2` Tombol Permainan (kontrol, bantuan, dan pintasan digabung), `3` Cara Bermain, `4` Kepercayaan dan Untung, `5` Skor dan Bonus, `6` Latihan dan Mini Games, `7` Produk, `8` Pangkat, `9` Aturan Khusus, `0` Menang dan Kalah. Urutan slide sama dengan urutan daftar ini. Di dalam slide: panah kiri dan kanan untuk pindah, `Esc` untuk keluar.
 
 ### Credit
 
@@ -238,3 +238,6 @@ Semua gambar permainan sudah tertanam di dalam `index.html`, jadi tidak ada berk
 - Versi: mild-01012027 (rilis 1 Januari 2027). Nomor versi kini ada di menu Credit.
 - Seluruh grafik dibuat sebagai SVG, sehingga tajam di semua ukuran layar.
 - Game ini untuk pembelajaran dan hiburan. Angka harga dan biaya di dalam game hanya contoh dan bukan acuan resmi.
+
+## Mini Games: Mendatarkan Timbangan Elektronik
+Menu Utama > Mini Games (pintasan B, karena D sudah dipakai Lanjutkan Permainan); pilihan 1 di Mini Games (tombol 1). Daftar Mini Games disiapkan untuk bertambah. Tampak atas: plat timbangan, mata kucing (waterpas) di tengah, empat kaki penyetel di pojok yang sebagian tertutup plat. Gelembung naik ke sisi yang lebih tinggi: kaki diputar searah jarum jam (naik) membuat gelembung mendekat ke kaki itu, berlawanan jarum jam (turun) membuatnya menjauh. Gelembung bergerak lambat seperti cairan. Gelembung tepat di lingkaran tengah selama sekitar 0,9 detik menampilkan OK, lalu soal baru. Kontrol: klik atau tahan tombol putar di dekat tiap kaki; keyboard 1 sampai 4 memilih kaki, panah kiri/kanan memutar; Jeda (Esc) menghentikan sementara; Home kembali ke pilihan latihan.
