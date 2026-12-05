@@ -1202,14 +1202,14 @@ lc.addEventListener("pointerdown",e=>{if(s.mode!=="mgs"||s.paused||MG.pop)return
 function msWrap(tx,mw){const w=tx.split(" "),o=[];let c="";w.forEach(x=>{const n=c?c+" "+x:x;if(q.measureText(n).width>mw&&c){o.push(c);c=x}else c=n});if(c)o.push(c);return o}
 function mgsDraw(){const L=MS.L;if(!L)return;q.setTransform(dpr,0,0,dpr,0,0);q.clearRect(0,0,W,H);q.textAlign="center";q.textBaseline="alphabetic";
  q.fillStyle="#1b2a52";q.font="bold 14px sans-serif";q.fillText("Mana Yang Salah? Tekan bagian label yang salah.",210,24);
- const X=12,Y=38,Wd=396,Ht=420,fg=L.pal[2],R={prod:null,brand:null,kw:[],num:[],unit:[],co:null,ad:null};
+ const X=12,Y=38,Wd=356,Ht=420,cx=X+Wd/2,fg=L.pal[2],R={prod:null,brand:null,kw:[],num:[],unit:[],co:null,ad:null};
  q.fillStyle="rgba(0,0,0,.16)";q.beginPath();q.roundRect(X+3,Y+5,Wd,Ht,22);q.fill();
  const gr=q.createLinearGradient(X,Y,X+Wd,Y+Ht);gr.addColorStop(0,L.pal[0]);gr.addColorStop(1,L.pal[1]);q.fillStyle=gr;q.beginPath();q.roundRect(X,Y,Wd,Ht,22);q.fill();
  q.save();q.clip();q.globalAlpha=.12;q.fillStyle=fg;q.beginPath();q.arc(X+40+L.deco[0]%140,Y+Ht-10,90,0,7);q.fill();q.beginPath();q.arc(X+Wd-30,Y+30+L.deco[1]%80,64,0,7);q.fill();q.restore();
  q.strokeStyle=fg;q.globalAlpha=.35;q.lineWidth=2;q.beginPath();q.roundRect(X,Y,Wd,Ht,22);q.stroke();q.globalAlpha=1;
  q.fillStyle=fg;let fs=38;q.font=`bold ${fs}px sans-serif`;while(q.measureText(L.prod).width>Wd-40&&fs>14){fs--;q.font=`bold ${fs}px sans-serif`}
- let w=q.measureText(L.prod).width;q.fillText(L.prod,210,Y+66);R.prod=[210-w/2,Y+66-fs*.78,w,fs*.78+6];
- q.font="italic 20px sans-serif";w=q.measureText(L.brand).width;q.fillText(L.brand,210,Y+106);R.brand=[210-w/2,Y+90,w,22];
+ let w=q.measureText(L.prod).width;q.fillText(L.prod,cx,Y+66);R.prod=[cx-w/2,Y+66-fs*.78,w,fs*.78+6];
+ q.font="italic 20px sans-serif";w=q.measureText(L.brand).width;q.fillText(L.brand,cx,Y+106);R.brand=[cx-w/2,Y+90,w,22];
  q.globalAlpha=.3;q.fillRect(X+26,Y+130,Wd-52,1.5);q.globalAlpha=1;
  const RX=X+Wd-24;let y0=L.qs.length===1?Y+210:Y+160;
  L.qs.forEach((it,i)=>{const cap=it.mm*MMPX;q.textAlign="right";q.font="bold 15px sans-serif";
@@ -1223,9 +1223,11 @@ function mgsDraw(){const L=MS.L;if(!L)return;q.setTransform(dpr,0,0,dpr,0,0);q.c
  ly+=26;const ad0=ly-14;if(L.adT){q.font="13px sans-serif";msWrap(L.adT,MW).forEach(l=>{q.fillText(l,LX,ly);ly+=17});R.ad=[LX,ad0,MW,ly-ad0-3]}else R.ad=[LX,ad0,MW,44];
  MS.R=R;
  if(MS.tap&&performance.now()-MS.tap.t<450){const r=MS.tap.r;q.strokeStyle="#f5c542";q.lineWidth=3;q.setLineDash([6,4]);q.beginPath();q.roundRect(r[0]-6,r[1]-6,r[2]+12,r[3]+12,8);q.stroke();q.setLineDash([])}
- q.textAlign="left";q.fillStyle="#44506b";q.font="11px sans-serif";q.fillText("Penggaris tinggi:",14,484);
- const rx=112;q.strokeStyle="#44506b";q.lineWidth=1;q.beginPath();q.moveTo(rx,480);q.lineTo(rx+10*MMPX,480);for(let i=0;i<=10;i++){q.moveTo(rx+i*MMPX,480);q.lineTo(rx+i*MMPX,i%5===0?471:475)}q.stroke();
- q.textAlign="center";q.font="9px sans-serif";q.fillText("0",rx,492);q.fillText("5",rx+5*MMPX,492);q.fillText("10 mm",rx+10*MMPX+6,492)}
+ /* penggaris tinggi (vertikal, 0 di bawah, 1 garis = 1 mm) */
+ {const x0=378,yb=Y+Ht;q.fillStyle="rgba(255,255,255,.7)";q.beginPath();q.roundRect(x0-8,yb-20*MMPX-14,46,20*MMPX+24,8);q.fill();
+  q.strokeStyle="#44506b";q.lineWidth=1;q.beginPath();q.moveTo(x0,yb);q.lineTo(x0,yb-20*MMPX);for(let i=0;i<=20;i++){const y=yb-i*MMPX;q.moveTo(x0,y);q.lineTo(x0+(i%5===0?10:5),y)}q.stroke();
+  q.fillStyle="#44506b";q.textAlign="left";q.font="9px sans-serif";for(let i=0;i<=20;i+=5)q.fillText(String(i),x0+13,yb-i*MMPX+3);
+  q.save();q.translate(415,yb-10*MMPX);q.rotate(-Math.PI/2);q.textAlign="center";q.font="10px sans-serif";q.fillText("Penggaris tinggi (mm)",0,0);q.restore()}}
 
 /* ---- Mini Game 4: Membeli Timbangan Elektronik ---- */
 const CAPS=[[50,20e6],[100,10e6],[200,5e6],[500,2.5e6],[1000,1.5e6],[2000,1e6],[5000,750e3],[10000,500e3],[20000,600e3],[30000,700e3],[40000,800e3],[50000,1e6],[60000,1.2e6],[80000,1.5e6],[90000,2e6],[100000,2.5e6],[150000,3e6],[200000,4e6],[250000,5e6],[300000,6e6],[350000,7e6],[400000,8e6],[450000,9e6],[500000,10e6],[1000000,20e6]],
