@@ -1456,8 +1456,6 @@ function mmDraw(){const th=MM.th,pk=MM.pk,pl=MM.panL,pr=MM.panR,sc=MM.sc,k=MSK;
  q.fillStyle="rgba(255,245,189,.32)";q.beginPath();q.moveTo(495,122);q.bezierCurveTo(500,163,505,203,512,226);q.lineTo(538,226);q.bezierCurveTo(532,203,528,163,524,121);q.closePath();q.fill();
  q.restore();
  if(pk&&pk.t>.95&&pk.t<2){const c=Math.cos(psi),s2=Math.sin(psi),px=MSX+540*k,py=MSY+170*k+(pr-MMYR)-90*lift,tx=px+109.2*c+20.4*s2,ty=py+109.2*s2-20.4*c;mmGrains(tx,ty,tx+2,pr-46,9)}
- /* braket merah dudukan mangkuk */
- q.save();q.translate(MSX,MSY);q.scale(k,k);q.translate(0,dR);q.fillStyle=RH(462,484);q.strokeStyle="#7a0905";q.lineWidth=1.5;let b1=new Path2D("M 462 234 L 462 180 C 462 168, 484 168, 484 180 L 484 234 Z");q.fill(b1);q.stroke(b1);q.fillStyle=RH(632,654);b1=new Path2D("M 632 232 L 642 182 C 644 172, 654 174, 652 184 L 640 234 Z");q.fill(b1);q.stroke(b1);q.restore();
  /* kolom tengah dan pelat */
  q.save();q.translate(MSX,MSY);q.scale(k,k);q.lineJoin="round";q.lineWidth=1.5;q.strokeStyle="#7a0905";
  q.fillStyle=RH(342,412);let cp=new Path2D("M 342 303 L 352 240 L 402 240 L 412 303 Z");q.fill(cp);q.stroke(cp);
