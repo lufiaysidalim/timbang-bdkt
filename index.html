@@ -1202,7 +1202,7 @@ lc.addEventListener("pointerdown",e=>{if(s.mode!=="mgs"||s.paused||MG.pop)return
 function msWrap(tx,mw){const w=tx.split(" "),o=[];let c="";w.forEach(x=>{const n=c?c+" "+x:x;if(q.measureText(n).width>mw&&c){o.push(c);c=x}else c=n});if(c)o.push(c);return o}
 function mgsDraw(){const L=MS.L;if(!L)return;q.setTransform(dpr,0,0,dpr,0,0);q.clearRect(0,0,W,H);q.textAlign="center";q.textBaseline="alphabetic";
  q.fillStyle="#1b2a52";q.font="bold 14px sans-serif";q.fillText("Mana Yang Salah? Tekan bagian label yang salah.",210,24);
- const X=12,Y=38,Wd=356,Ht=420,cx=X+Wd/2,fg=L.pal[2],R={prod:null,brand:null,kw:[],num:[],unit:[],co:null,ad:null};
+ const X=40,Y=38,Wd=340,Ht=420,cx=X+Wd/2,fg=L.pal[2],R={prod:null,brand:null,kw:[],num:[],unit:[],co:null,ad:null};
  q.fillStyle="rgba(0,0,0,.16)";q.beginPath();q.roundRect(X+3,Y+5,Wd,Ht,22);q.fill();
  const gr=q.createLinearGradient(X,Y,X+Wd,Y+Ht);gr.addColorStop(0,L.pal[0]);gr.addColorStop(1,L.pal[1]);q.fillStyle=gr;q.beginPath();q.roundRect(X,Y,Wd,Ht,22);q.fill();
  q.save();q.clip();q.globalAlpha=.12;q.fillStyle=fg;q.beginPath();q.arc(X+40+L.deco[0]%140,Y+Ht-10,90,0,7);q.fill();q.beginPath();q.arc(X+Wd-30,Y+30+L.deco[1]%80,64,0,7);q.fill();q.restore();
@@ -1216,7 +1216,7 @@ function mgsDraw(){const L=MS.L;if(!L)return;q.setTransform(dpr,0,0,dpr,0,0);q.c
   if(it.kw){w=q.measureText(it.kw).width;q.fillText(it.kw,RX,y0)}else w=120;R.kw.push([RX-w,y0-16,w,22]);
   const yb=y0+26+cap;q.font=`bold ${cap/.72}px sans-serif`;const uw=q.measureText(it.u).width,nw=q.measureText(it.n).width;q.fillText(it.u,RX,yb);q.fillText(it.n,RX-uw-18,yb);
   R.unit.push([RX-uw,yb-cap,uw,cap]);R.num.push([RX-uw-18-nw,yb-cap,nw,cap]);y0=yb+38});
- q.textAlign="left";let ly=Y+196;const LX=X+24,MW=176,top0=ly-16;
+ q.textAlign="left";let ly=Y+196;const LX=X+24,MW=150,top0=ly-16;
  if(L.co.ph){q.font="14px sans-serif";msWrap(L.co.ph,MW).forEach(l=>{q.fillText(l,LX,ly);ly+=18})}
  if(L.co.nm){q.font="bold 16px sans-serif";msWrap(L.co.nm,MW).forEach(l=>{q.fillText(l,LX,ly);ly+=20})}
  R.co=(L.co.ph||L.co.nm)?[LX,top0,MW,ly-top0-8]:[LX,top0,MW,46];if(!(L.co.ph||L.co.nm))ly+=46;
@@ -1224,10 +1224,10 @@ function mgsDraw(){const L=MS.L;if(!L)return;q.setTransform(dpr,0,0,dpr,0,0);q.c
  MS.R=R;
  if(MS.tap&&performance.now()-MS.tap.t<450){const r=MS.tap.r;q.strokeStyle="#f5c542";q.lineWidth=3;q.setLineDash([6,4]);q.beginPath();q.roundRect(r[0]-6,r[1]-6,r[2]+12,r[3]+12,8);q.stroke();q.setLineDash([])}
  /* penggaris tinggi (vertikal, 0 di bawah, 1 garis = 1 mm) */
- {const x0=378,yb=Y+Ht;q.fillStyle="rgba(255,255,255,.7)";q.beginPath();q.roundRect(x0-8,yb-20*MMPX-14,46,20*MMPX+24,8);q.fill();
+ {const x0=388,yb=Y+Ht/2+10*MMPX;
   q.strokeStyle="#44506b";q.lineWidth=1;q.beginPath();q.moveTo(x0,yb);q.lineTo(x0,yb-20*MMPX);for(let i=0;i<=20;i++){const y=yb-i*MMPX;q.moveTo(x0,y);q.lineTo(x0+(i%5===0?10:5),y)}q.stroke();
   q.fillStyle="#44506b";q.textAlign="left";q.font="9px sans-serif";for(let i=0;i<=20;i+=5)q.fillText(String(i),x0+13,yb-i*MMPX+3);
-  q.save();q.translate(415,yb-10*MMPX);q.rotate(-Math.PI/2);q.textAlign="center";q.font="10px sans-serif";q.fillText("Penggaris tinggi (mm)",0,0);q.restore()}}
+  q.textAlign="left";q.fillText("mm",x0-2,yb-20*MMPX-8)}}
 
 /* ---- Mini Game 4: Membeli Timbangan Elektronik ---- */
 const CAPS=[[50,20e6],[100,10e6],[200,5e6],[500,2.5e6],[1000,1.5e6],[2000,1e6],[5000,750e3],[10000,500e3],[20000,600e3],[30000,700e3],[40000,800e3],[50000,1e6],[60000,1.2e6],[80000,1.5e6],[90000,2e6],[100000,2.5e6],[150000,3e6],[200000,4e6],[250000,5e6],[300000,6e6],[350000,7e6],[400000,8e6],[450000,9e6],[500000,10e6],[1000000,20e6]],
