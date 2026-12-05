@@ -258,7 +258,7 @@ const P=CanvasRenderingContext2D.prototype;
 ["fillText","strokeText","measureText"].forEach(n=>{const o=P[n];P[n]=function(t,...a){return o.call(this,(lang==="en"&&!window.__nt&&typeof t==="string")?tr(t):t,...a)}});
 /* DOM */
 const ORG=new WeakMap(),CUR=new WeakMap(),AT=new WeakMap(),ATTR=["title","aria-label","placeholder","alt"];
-function sweepText(n){const d=n.data;if(CUR.get(n)===d||!/\S/.test(d))return;const t=tr(d);ORG.set(n,d);if(t!==d){CUR.set(n,t);n.data=t}else CUR.delete(n)}
+function sweepText(n){const pn=n.parentNode;if(pn&&/^(SCRIPT|STYLE|NOSCRIPT)$/.test(pn.nodeName))return;const d=n.data;if(CUR.get(n)===d||!/\S/.test(d))return;const t=tr(d);ORG.set(n,d);if(t!==d){CUR.set(n,t);n.data=t}else CUR.delete(n)}
 function sweepAttr(el,a){const v=el.getAttribute(a);if(v==null)return;const rec=AT.get(el)||{};if(rec[a]&&rec[a][1]===v)return;const t=tr(v);if(t!==v){rec[a]=[v,t];AT.set(el,rec);el.setAttribute(a,t)}else if(rec[a]){delete rec[a]}}
 function sweep(root){
  if(root.nodeType===3){sweepText(root);return}
