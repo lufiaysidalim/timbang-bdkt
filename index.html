@@ -1921,7 +1921,7 @@ const scRes=()=>s.prac?.1:SHR[(s.shp&&s.shp.dy)|0];
 const scDrift=()=>s.prac||s.daily?0:.001*Math.max(0,(s.use||0)-(s.calU||0));
 /* berat di antara 0,4 sampai 0,6 daya baca: angka timbangan tidak stabil, bolak-balik antara kelipatan bawah dan atas */
 function scUnst(v,now){if(s.mode!=="play")return v;const r=scRes(),q=v/r,fl=Math.floor(q+1e-9),f=q-fl;if(f>=.4-1e-9&&f<=.6+1e-9)return(Math.sin(now*7.3)+Math.sin(now*3.1)>0?fl+1:fl)*r;return v}
-function scDraw(g,txt,cx,y,pal,bl){const w=g.measureText("0").width,tot=5.5*w,L=cx+9-2.95*w,xi=L+3*w,ar=txt.split(/[.,]/),ip=ar[0],f=g.font,sz=+(f.match(/(\d+)px/)||[0,40])[1],gl=g.shadowColor;
+function scDraw(g,txt,cx,y,pal,bl){const w=g.measureText("0").width,tot=5.9*w,L=cx+9-tot/2,xi=L+3*w,ar=txt.split(/[.,]/),ip=ar[0],f=g.font,sz=+(f.match(/(\d+)px/)||[0,40])[1],gl=g.shadowColor;
  const C=pal?[bl||"#f97316",bl||"#ef4444",bl||"#38bdf8",bl||"#facc15",bl||"#3b6cf0"]:null;
  g.textAlign="right";for(let i=0;i<ip.length;i++){const k=ip.length-1-i;if(C){const c=k===0?C[0]:k===1?C[1]:C[2];g.fillStyle=c;g.shadowColor=c}g.fillText(ip[i],xi-k*w,y)}
  if(ar[1]!=null){if(C){g.fillStyle=C[3];g.shadowColor=C[3]}g.textAlign="center";g.fillText(",",xi+.2*w,y);g.textAlign="left";g.fillText(ar[1],xi+.4*w,y)}
