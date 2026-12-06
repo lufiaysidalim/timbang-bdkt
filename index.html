@@ -1601,7 +1601,7 @@ function mnOpen(t){if(!$("shc").hidden)try{shcClose(false)}catch(e){}if(!$("shp"
 /* ---- Mini Game 5: Menggunakan Timbangan Meja ---- */
 const MWL=[10,20,20,50,100,100,200,200,500,1000,1000,2000,2000],MWD=[10,20,50,100,200,500,1000,2000],mwW=m=>8.5*Math.cbrt(m/10),mwN=m=>m>=1000?String(m/1000).replace(".",",")+" kg":m+" g",fmtG=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" g";
 const MM={w:[],on:[],R:0,th:0,om:0,tgt:0,hp:null,kp:0,kt:0,ph:0,ht:0,sc:{fill:1000,ang:0,st:"rest",rt:0},pk:null,wait:false,sd:0,sp:0,sn:0,flow:0,f:1,tm:0,panL:205,panR:216};
-const MMB={x:150,y:324,w:120,h:30},MMY=205,MMYR=216,MMXL=88,MMXR=292,MSP0=[345,78],MSP1=[392,64],MSX=-32,MSY=77,MSK=.6;
+const MMB={x:150,y:324,w:120,h:30},MMT={x:278,y:324,w:92,h:30},MMK={x:50,y:324,w:92,h:30},MMY=205,MMYR=216,MMXL=88,MMXR=292,MSP0=[345,78],MSP1=[392,64],MSX=-32,MSY=77,MSK=.6;
 const mmEase=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mmC=(x,a,b)=>Math.max(a,Math.min(b,x));
 function mmInit(){
  if(!MM.w.length){const cwB=MWL.slice(6).map(m=>Math.max(44,mwW(m)+12));let sB=0;cwB.forEach(c=>sB+=c);let x0=12+(396-sB)/2;
@@ -1629,6 +1629,7 @@ function mmHit(x,y){
  const on=MM.on.slice().reverse();for(const w of on){if(!w.land)continue;const ww=mwW(w.m);if(x>=w.x-ww/2-6&&x<=w.x+ww/2+6&&y<=w.y+4&&y>=w.y-mwH(w.m)*MM.f-mwK(w.m)-6)return{k:"w",w}}
  for(const w of MM.w)if(x>=w.cl&&x<w.cr&&y>=w.ct&&y<=w.cb)return{k:"w",w};
  if(x>=MMB.x&&x<=MMB.x+MMB.w&&y>=MMB.y&&y<=MMB.y+MMB.h)return{k:"kemas"};
+ if(!MM.pk){if(x>=MMT.x&&x<=MMT.x+MMT.w&&y>=MMT.y&&y<=MMT.y+MMT.h)return{k:"pour"};if(x>=MMK.x&&x<=MMK.x+MMK.w&&y>=MMK.y&&y<=MMK.y+MMK.h)return{k:"take"}}
  if(!MM.pk){if(x>=296&&x<=384&&y>=58&&y<=130)return{k:"pour"};if(x>=210&&x<=402&&y>=118&&y<=222)return{k:"take"}}
  return null}
 lc.addEventListener("pointerdown",e=>{if(s.mode!=="mgm"||s.paused||MG.pop||MM.wait)return;e.preventDefault();const[x,y]=lvPos(e),h=mmHit(x,y);if(!h)return;
@@ -1660,7 +1661,7 @@ function mmStep(dt){dt=Math.min(dt,.05);
  MM.w.forEach(w=>{let tx,ty,tau;if(w.st==="p"){tx=MMXL;ty=MM.panL-w.lo;tau=w.land?.02:.09}else{tx=w.sx;ty=w.sy;tau=.09}const k=1-Math.exp(-dt/tau);w.x+=(tx-w.x)*k;w.y+=(ty-w.y)*k;
   if(w.st==="p"&&!w.land&&Math.hypot(tx-w.x,ty-w.y)<5){w.land=true;MM.om+=.5+1.5*Math.min(1,w.m/1500);snd(240+w.m/12,.05,"square",.03)}});
  mmDraw()}
-const MWT={body:new Path2D("M 179 226 L 179 314 A 33 7.5 0 0 0 245 314 L 245 226 Z"),sh:new Path2D("M 179 226 Q 179 219.7, 191 212 A 21 4.7 0 0 0 233 212 Q 245 219.7, 245 226 A 33 7.5 0 0 1 179 226 Z"),neck:new Path2D("M 191 199 L 191 212 A 21 4.7 0 0 0 233 212 L 233 199 Z"),knob:new Path2D("M 182 177 C 179.5 184.7, 180 193.5, 191 199 A 21 4.7 0 0 0 233 199 C 244 193.5, 244.5 184.7, 242 177 Z")},mwH=m=>.927*mwW(m),mwK=m=>.38*mwW(m);
+const MWT={body:new Path2D("M 179 226 L 179 314 A 33 7.5 0 0 0 245 314 L 245 226 Z"),sh:new Path2D("M 179 226 Q 179 219.7, 191 212 A 21 4.7 0 0 0 233 212 Q 245 219.7, 245 226 A 33 7.5 0 0 1 179 226 Z"),neck:new Path2D("M 191 199 L 191 212 A 21 4.7 0 0 0 233 212 L 233 199 Z"),knob:new Path2D("M 182 177 C 179.5 184.7, 180 193.5, 191 199 A 21 4.7 0 0 0 233 199 C 244 193.5, 244.5 184.7, 242 177 Z")},mwH=m=>1.22*mwW(m),mwK=m=>.1*mwW(m);
 function mmDrawW(x,yb,m,knob,f){const w=mwW(m),sc=w/66;q.save();q.translate(x,yb);q.scale(sc,sc*.6*f);q.translate(-212,-314);
  const lg=(x0,y0,x1,y1,st)=>{const g=q.createLinearGradient(x0,y0,x1,y1);st.forEach(a=>g.addColorStop(a[0],a[1]));return g};
  q.lineJoin="round";q.strokeStyle="#4a3511";q.lineWidth=Math.max(1,.8/sc);
@@ -1711,7 +1712,7 @@ function mmDraw(){const th=MM.th,pk=MM.pk,pl=MM.panL,pr=MM.panR,sc=MM.sc,k=MSK;
  q.save();q.translate(0,dR);q.strokeStyle="#7a0905";q.lineWidth=1.5;q.fillStyle=RB(232,244);const sp=new Path2D("M 465 232 L 620 232 L 610 244 L 475 244 Z");q.fill(sp);q.stroke(sp);q.restore();
  q.restore();
  /* anak timbang yang sudah di plat */
- const landed=MM.on.filter(w=>w.land),topW=landed[landed.length-1];landed.forEach(w=>mmDrawW(w.x,w.y,w.m,w===topW,MM.f));
+ const landed=MM.on.filter(w=>w.land),topW=landed[landed.length-1];landed.forEach(w=>mmDrawW(w.x,w.y,w.m,true,MM.f));
  /* bungkus plastik */
  const sh=pk?mmEase(pk.t/.4)-mmEase((pk.t-2.8)/.5):0,al=1-sh;
  if(pk&&pk.t>.5){const bx=376,bt=pr-46,fh=6+Math.min(1,pk.R0/5000)*28*mmEase((pk.t-1)/.9),a=mmEase((pk.t-.5)/.4),bp=()=>{q.beginPath();q.moveTo(bx-26,pr);q.lineTo(bx+26,pr);q.lineTo(bx+28,bt+8);q.quadraticCurveTo(bx+26,bt,bx+18,bt);q.lineTo(bx-18,bt);q.quadraticCurveTo(bx-26,bt,bx-28,bt+8);q.closePath()};q.save();q.globalAlpha=a;
@@ -1763,7 +1764,8 @@ function mmDraw(){const th=MM.th,pk=MM.pk,pl=MM.panL,pr=MM.panR,sc=MM.sc,k=MSK;
   q.fillStyle="#fff7e0";q.font="9px sans-serif";q.fillText(mwN(w.m),w.sx,w.id<6?406:494)});
  fl.forEach(w=>mmDrawW(w.x,w.y,w.m,true,1));
  /* tombol kemas */
- const dis=!!(pk||MM.wait||MG.pop);q.save();q.globalAlpha=dis?.5:1;g=q.createLinearGradient(0,MMB.y,0,MMB.y+MMB.h);g.addColorStop(0,"#2fbf71");g.addColorStop(1,"#14804a");q.fillStyle=g;q.strokeStyle="#0b5a32";q.lineWidth=1.5;rr(MMB.x,MMB.y,MMB.w,MMB.h,8);q.fill();q.stroke();q.fillStyle="#fff";q.font="bold 14px sans-serif";q.textBaseline="middle";q.fillText("Kemas",MMB.x+MMB.w/2-12,MMB.y+MMB.h/2+1);q.font="9px sans-serif";q.fillText("Enter",MMB.x+MMB.w/2+30,MMB.y+MMB.h/2+2);q.textBaseline="alphabetic";q.restore()}
+ const dis=!!(pk||MM.wait||MG.pop);q.save();q.globalAlpha=dis?.5:1;g=q.createLinearGradient(0,MMB.y,0,MMB.y+MMB.h);g.addColorStop(0,"#2fbf71");g.addColorStop(1,"#14804a");q.fillStyle=g;q.strokeStyle="#0b5a32";q.lineWidth=1.5;rr(MMB.x,MMB.y,MMB.w,MMB.h,8);q.fill();q.stroke();q.fillStyle="#fff";q.font="bold 14px sans-serif";q.textBaseline="middle";q.fillText("Kemas",MMB.x+MMB.w/2-12,MMB.y+MMB.h/2+1);q.font="9px sans-serif";q.fillText("Enter",MMB.x+MMB.w/2+30,MMB.y+MMB.h/2+2);q.textBaseline="alphabetic";q.restore();
+ [[MMT,"Tuang","Space","#fdba4d","#ea7a0c","#9a4a05",MM.hp==="pour"||MM.kp],[MMK,"Kurangi","Backspace","#fde047","#eab308","#92700a",MM.hp==="take"||MM.kt]].forEach(a=>{const b=a[0],dn=a[6];q.save();q.globalAlpha=dis?.5:1;let gg=q.createLinearGradient(0,b.y,0,b.y+b.h);gg.addColorStop(0,dn?a[4]:a[3]);gg.addColorStop(1,dn?a[5]:a[4]);q.fillStyle=gg;q.strokeStyle=a[5];q.lineWidth=1.5;rr(b.x,b.y+(dn?1.5:0),b.w,b.h,8);q.fill();q.stroke();q.fillStyle="#3b2203";q.textAlign="center";q.textBaseline="middle";q.font="bold 13px sans-serif";q.fillText(a[1],b.x+b.w/2,b.y+b.h/2-2+(dn?1.5:0));q.font="8px sans-serif";q.fillText(a[2],b.x+b.w/2,b.y+b.h/2+9+(dn?1.5:0));q.textAlign="left";q.textBaseline="alphabetic";q.restore()})}
 /* bersihkan pop-up yang masih terbuka bila dari menu dimulai permainan baru, memuat simpanan, atau latihan */
 const MG={pop:null,run:false,T:20,left:20};
 const inMg=()=>s.mode==="lvl"||s.mode==="mgk"||s.mode==="mgs"||s.mode==="mgb"||s.mode==="mgm";
